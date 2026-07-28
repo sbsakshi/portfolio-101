@@ -1,77 +1,58 @@
 import type { Project } from "./types";
 
-/* ⚠ PLACEHOLDER COPY — REPLACE BEFORE DEPLOY.
-   The titles are yours. Everything else (tagline, summary, year, role,
-   stack, status) I inferred from the names, because the previous copy was
-   Minecraft lorem that did not match the products at all. I don't know
-   what these actually do — rewrite them.
+/* Real projects, taken from the resume. The old Nomad Table / Cited AI SEO
+   / Billing SaaS / Boardroom entries were invented and are gone.
 
-   VOICE: dry and specific. Concrete numbers, short declaratives, no
-   adjectives doing emotional work. "Shipped in six weeks. 400 users."
-   Not "a passionate exploration of delightful UX."
+   ⚠ CONFIRM: years and statuses. The resume dates the experience but not
+   the projects, so the years below are my inference. Statuses come from
+   the resume's own labels ("client project", "personal project",
+   "in development").
 
-   `thumbnail` is intentionally omitted on all four. That is a supported
-   state: the desktop work index has no thumbnail slot, so a row without
-   an image is complete, and PixelImage renders a designed placeholder on
-   mobile. Add `thumbnail: "/images/projects/<slug>.png"` when you have
-   real ones — never point it at a file that isn't there. */
+   Taglines are compressed from your own bullets — the resume already
+   writes in the register this site wants: specific, declarative, no
+   adjectives doing emotional work. */
 
-/* Annotated rather than `as const satisfies`: that narrows to the literal
-   shape, which drops absent optional keys (thumbnail) from the type and
-   infers `links: []` as never[]. Consumers need the interface. */
 export const projects: readonly Project[] = [
   {
-    slug: "nomad-table",
+    slug: "small-world-os",
     index: "01",
-    title: "Nomad Table",
-    tagline: "Booking and seating for restaurants that move.",
+    title: "Small World OS",
+    tagline:
+      "Replaced WhatsApp-thread coordination for a multi-city events company.",
     summary:
-      "A scheduling tool for pop-ups and supper clubs, where the venue changes every service. Handles seating, waitlists and no-show tracking.",
+      "An internal operations platform covering event creation, volunteer assignment, check-in, post-event review and issue escalation, scoped directly with the founder. Time-based and side-effecting work runs through a Postgres-backed job queue, with jobs enqueued in the same transaction as the state change they follow — so a committed assignment cannot lose its job, and a rollback cannot fire a stray notification.",
     year: "2025",
-    role: "Design + build",
-    stack: ["TypeScript", "React", "Node", "Postgres"],
-    status: "wip",
+    role: "Solo · client work",
+    stack: ["FastAPI", "PostgreSQL", "Procrastinate", "Next.js"],
+    status: "private",
     links: [],
     featured: true,
   },
   {
-    slug: "cited-ai-seo",
+    slug: "regulars",
     index: "02",
-    title: "Cited AI SEO",
-    tagline: "Tracks which pages language models actually cite.",
+    title: "Regulars",
+    tagline:
+      "Invite-gated dining, where the privacy boundary is a database guarantee.",
     summary:
-      "Search is shifting from ten blue links to model answers. This measures whether a site shows up in them, and why it doesn't.",
+      "A social dining app with an approval-gated reveal enforced by column-level RLS rather than conditional rendering, so the client cannot leak around it. Pre-approval map pins render on jittered neighbourhood centroids instead of true coordinates, closing the one UI surface that would otherwise expose the exact fact the reveal protects.",
     year: "2025",
     role: "Solo",
-    stack: ["TypeScript", "Next.js", "Postgres"],
+    stack: ["React Native", "TypeScript", "Supabase", "PostGIS"],
     status: "wip",
     links: [],
     featured: true,
   },
   {
-    slug: "billing-saas",
+    slug: "sentinel",
     index: "03",
-    title: "Billing SaaS",
-    tagline: "Usage-based invoicing without the spreadsheet step.",
+    title: "Sentinel",
+    tagline: "Audits whether a site is readable by crawlers that don't run JavaScript.",
     summary:
-      "Metering, proration and invoice generation for products that charge on consumption rather than seats.",
-    year: "2024",
-    role: "Frontend",
-    stack: ["TypeScript", "React", "Stripe"],
-    status: "wip",
-    links: [],
-    featured: true,
-  },
-  {
-    slug: "boardroom",
-    index: "04",
-    title: "Boardroom",
-    tagline: "Meeting notes that survive the meeting.",
-    summary:
-      "Turns recordings into decisions and owners, then chases the owners. Built after one too many meetings that produced nothing.",
-    year: "2024",
+      "Three decoupled layers — a multi-profile fetcher, a versioned check engine, and a reporter — so checks can be versioned and audited independently of scoring or UI. Each target is fetched through plain HTTP, headless-rendered and mobile profiles, and the delta between them is treated as a first-class finding.",
+    year: "2026",
     role: "Solo",
-    stack: ["TypeScript", "React", "Node"],
+    stack: ["FastAPI", "PostgreSQL", "Playwright", "Next.js"],
     status: "wip",
     links: [],
     featured: true,

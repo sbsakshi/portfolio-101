@@ -1,30 +1,29 @@
 import type { AboutContent } from "./types";
 
-/* ⚠ PLACEHOLDER — REPLACE. I don't know these answers about you.
+/* A spec sheet, not a bio. No "passionate developer with a love for clean
+   code" — facts, and one admitted limit.
 
-   This is a spec sheet, not a bio. No "passionate developer with a love
-   for clean code". Facts and one admitted limit.
-
-   WEAK AT is the load-bearing row. A stated limit is the fastest way to
-   not sound generated, and almost nobody does it. Keep it specific and
-   slightly costly to admit — "estimating" works, "I care too much" does
-   not.
-
-   WORKS WITH carries the tool signal in one line. There is deliberately
-   no separate skills section: percentage bars and logo walls are the
-   single clearest amateur tell on a portfolio. */
+   ⚠ WEAK AT is still mine, not yours. It is the load-bearing row: a stated
+   limit is the fastest way to not sound generated, and almost nobody does
+   it. Replace it with something true and slightly costly to admit. Good:
+   "estimating", "I over-abstract early", "writing before I've built one".
+   Useless: "I care too much", "perfectionism". */
 
 export const about: AboutContent = {
   spec: [
-    { key: "Based", value: "Bengaluru, IST" },
-    { key: "Doing", value: "Product engineering, frontend-heavy" },
+    { key: "Based", value: "Chennai, India" },
+    { key: "Studying", value: "B.Tech CSE, VIT Chennai — 2027" },
+    {
+      key: "Doing",
+      value: "Full stack. Schema through deployment.",
+    },
     {
       key: "Works with",
-      value: "TypeScript · React · Node · Postgres · GSAP",
+      value: "Python · TypeScript · FastAPI · PostgreSQL · Next.js",
     },
     {
       key: "Good at",
-      value: "Getting from nothing to a working thing fast",
+      value: "Owning a feature end to end without a handoff",
     },
     {
       key: "Weak at",
@@ -32,8 +31,8 @@ export const about: AboutContent = {
     },
   ],
   paragraphs: [
-    "I build the whole thing — the interface people touch and the systems behind it. Most of my work starts as someone describing a problem badly, and ends as something they use every day without thinking about it.",
-    "I care most about the part between a prototype that demos well and a product that survives contact with real users. That gap is where most projects quietly die.",
+    "I build the whole thing — the Postgres schema and the access rules underneath, the API and the jobs in the middle, and the interface people actually touch. Most of my work starts with someone describing a problem badly and ends as something they use without thinking about it.",
+    "The part I care about is the gap between a prototype that demos well and a system that survives real use. That usually comes down to unglamorous decisions: what the database will refuse to do, what happens when nobody replies, and which failures are allowed to be silent.",
   ],
   portrait: {
     src: "/images/base.png",

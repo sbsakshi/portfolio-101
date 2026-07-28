@@ -1,38 +1,37 @@
 import type { SiteContent } from "./types";
 
-/* ⚠ CONFIRM BEFORE DEPLOY — the marked fields below are my best guess or
-   are placeholders. Nothing here 404s or fabricates a link, but the
-   socials will not render until they have real hrefs. */
-
 export const site: SiteContent = {
   name: "Sakshi Bansal",
   shortName: "SB",
-  role: "Product Engineer",
-  location: "Bengaluru, IST",
+  role: "Full stack developer",
+  location: "Chennai, India",
 
   availability: {
     open: true,
-    // A concrete date reads as real. null = "available now".
+    // ⚠ CONFIRM: you graduate May 2027. If you're looking for internships
+    // now, put a date here — "Available from June 2026" reads as real in a
+    // way that "open to opportunities" never does.
     from: null,
     label: "Open to work",
   },
 
-  // ⚠ CONFIRM: taken from the account this project was built under.
-  // Putting an address on a public page is your call, not mine.
-  email: "mittalk0111@gmail.com",
+  email: "sakshi.sb2006@gmail.com",
 
-  // null => the Resume link is not rendered anywhere. Drop a real
-  // public/resume.pdf in and change this one string to light it up in
-  // both the header nav and the hero CTA row.
+  // ⚠ Your resume has a real phone number. It is deliberately NOT here —
+  // an email on a public page is normal, a mobile number invites spam.
+  // Add it if you disagree, but that's the reasoning.
+
+  // null => the Resume link is not rendered anywhere. Export the LaTeX to
+  // public/resume.pdf and change this one string to light it up in both
+  // the header nav and the hero CTA row.
   resumeUrl: null,
 
-  // ⚠ CONFIRM: I do not know these handles. Entries with an empty href
-  // are filtered out at render time, so this ships as "email only"
-  // rather than shipping dead links.
+  // ⚠ CONFIRM: your resume still says YOUR-USERNAME. Entries with an empty
+  // href are filtered out at render, so this ships email-only rather than
+  // shipping dead links. Fill these in and they appear everywhere.
   socials: [
     { label: "GitHub", handle: "", href: "" },
     { label: "LinkedIn", handle: "", href: "" },
-    { label: "X", handle: "", href: "" },
   ],
 
   nav: [
@@ -43,9 +42,9 @@ export const site: SiteContent = {
   ],
 
   meta: {
-    title: "Sakshi Bansal — Product Engineer",
+    title: "Sakshi Bansal — Full Stack Developer",
     description:
-      "Product engineer. I build products people actually use, from the pixels to the plumbing.",
+      "Full stack developer. I build products people actually use, from the pixels to the plumbing.",
     url: "",
     ogImage: "/images/base.png",
   },

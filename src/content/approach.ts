@@ -1,32 +1,44 @@
 import type { ApproachItem } from "./types";
 
-/* The highest-leverage anti-generic section on the site. These are drafts
-   — edit them until they are things YOU would actually say and defend.
+/* These are compressed from your own resume bullets — they are opinions
+   you already hold and have already shipped, not invented filler:
 
-   Rules that make this section work:
-   - Short. One or two lines. If it needs a third, it's an essay, not an
-     opinion.
-   - Declarative. No "I believe that" or "I try to".
-   - At least one should be mildly contentious. An opinion nobody could
-     disagree with isn't an opinion, it's a platitude, and platitudes are
-     exactly what makes a portfolio read as generated. */
+     01 ← "Enforced role-scoped access at the query layer rather than by
+           hiding UI"
+     02 ← "making the privacy boundary a data guarantee the client cannot
+           leak around"
+     03 ← "promoting 'never responded' from a silent gap into a state the
+           system acts on"
+     04 ← "moving one-time friction onto the host instead of permanent
+           ambiguity into the data model"
+     05 ← "Modeled checks as versioned data rather than hardcoded logic"
+
+   Edit freely, but keep them short, declarative, and defensible. At least
+   one should be mildly contentious — an opinion nobody could disagree
+   with is a platitude, and platitudes are what make a portfolio read as
+   generated. */
 
 export const approach: readonly ApproachItem[] = [
   {
     index: "01",
-    statement: "Ship the ugly version Friday. Polish it Monday.",
+    statement: "Access control belongs in the query layer, not in hidden UI.",
   },
   {
     index: "02",
-    statement: "If it needs a tooltip, it needs a redesign.",
+    statement:
+      "If a client bug can break your privacy rule, it was never a privacy rule.",
   },
   {
     index: "03",
-    statement: "I'd rather delete a feature than document it.",
+    statement: "“Never responded” is a state. Make the system act on it.",
   },
   {
     index: "04",
     statement:
-      "Every animation should answer a question the user already had.",
+      "One-time friction for the user beats permanent ambiguity in the data model.",
+  },
+  {
+    index: "05",
+    statement: "Version your rules as data, or you can't explain last month's score.",
   },
 ];
