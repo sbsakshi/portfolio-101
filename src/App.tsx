@@ -3,7 +3,7 @@ import SkipLink from "./components/SkipLink";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 import Hero from "./components/Hero/Hero";
-import FeaturedProjects from "./components/FeaturedProjects";
+import WorkIndex from "./components/Work/WorkIndex";
 import ClosingCta from "./components/ClosingCta";
 import PortalTransition from "./components/PortalTransition";
 
@@ -29,11 +29,17 @@ function App() {
           />
         </div>
 
-        <FeaturedProjects containerRef={projectsRef} />
-        <ClosingCta
-          backgroundImage="/images/night-sky.jpg"
-          mascotImage="/images/lama.png"
-        />
+        {/* Everything past the portal is "the other side": warmer ground,
+            ember as ambient, rules exposed. .register-deep re-maps the
+            semantic tokens only — no component needs a duplicate ruleset.
+            See styles/base.css. */}
+        <div className="register-deep">
+          <WorkIndex ref={projectsRef} />
+          <ClosingCta
+            backgroundImage="/images/night-sky.jpg"
+            mascotImage="/images/lama.png"
+          />
+        </div>
       </main>
 
       <PortalTransition from={heroRef} to={projectsRef} cell={24} />
