@@ -3,13 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Minecraft Portfolio</title>
+
+    <title>Sakshi Bansal — Product Engineer</title>
+    <meta
+      name="description"
+      content="Product engineer. I build products people actually use, from the pixels to the plumbing."
+    />
+    <meta name="theme-color" content="#0D0414" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sakshi Bansal — Product Engineer" />
+    <meta
+      property="og:description"
+      content="Product engineer. I build products people actually use, from the pixels to the plumbing."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Archivo carries display + body from one family. Its variable wdth axis
+         gives the wide grotesk display face, and it has REAL 600/700/800 weights
+         (Press Start 2P only ships 400, which is why headings were faux-bolded). -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- PHASE 0: still full-range because index.css applies it to h1..h6.
+         Phase 1 retires it from headings, and this link becomes
+         `&text=SB` (~2KB) so it survives only as the logo mark. -->
     <link
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
       rel="stylesheet"
     />
+
+    <link rel="preload" as="image" href="/images/base.png" fetchpriority="high" />
   </head>
   <body>
     <div id="root"></div>
