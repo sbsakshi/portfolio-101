@@ -1,4 +1,6 @@
 import { useRef } from "react";
+import Preloader from "./components/Preloader";
+import CustomCursor from "./components/CustomCursor";
 import SkipLink from "./components/SkipLink";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
@@ -11,12 +13,20 @@ import About from "./components/About";
 import Contact from "./components/Contact";
 import PortalTransition from "./components/PortalTransition";
 
+const HERO_IMAGES = ["/images/base.png", "/images/flame.png"] as const;
+
 function App() {
   const heroRef = useRef<HTMLDivElement>(null);
   const workRef = useRef<HTMLElement>(null);
 
   return (
     <>
+      {/* Renders nothing under reduced motion, and dismisses itself after
+          4s regardless so a stalled image cannot trap the page. */}
+      <Preloader images={HERO_IMAGES} />
+      {/* Mounts only for (pointer: fine) AND no-preference motion. */}
+      <CustomCursor />
+
       <SkipLink />
       {/* C1: SiteHeader is position:fixed and MUST stay a sibling of
           .portal-from. PortalTransition blurs the hero root, which creates

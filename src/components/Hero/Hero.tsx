@@ -6,6 +6,7 @@ import SplitReveal from "../SplitReveal";
 import CtaButton from "../CtaButton";
 import { site } from "../../content";
 import { useParallax } from "../../lib/useParallax";
+import { useMagnetic } from "../../lib/useMagnetic";
 import { DUR, EASE } from "../../lib/motion";
 import "./Hero.css";
 
@@ -34,7 +35,10 @@ export default function Hero({
 }: HeroProps) {
   const nameRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
+  const magnetRef = useRef<HTMLSpanElement>(null);
   const [loaded, setLoaded] = useState(false);
+
+  useMagnetic(magnetRef);
 
   const [first, ...rest] = site.name.split(" ");
   const last = rest.join(" ");
@@ -113,17 +117,20 @@ export default function Hero({
 
         <div className="hero__meta">
           <div className="hero__actions">
-            <CtaButton href="#work">View work</CtaButton>
+            <span className="hero__magnet" ref={magnetRef}>
+              <CtaButton href="#work">View work</CtaButton>
+            </span>
             <CtaButton href={`mailto:${site.email}`} variant="ghost">
               Email me
             </CtaButton>
           </div>
+          <p className="hero__location label">{site.location}</p>
         </div>
       </div>
 
       <div className="hero__foot" aria-hidden="true">
         <span className="label">Scroll</span>
-        <span className="label">{site.location}</span>
+        <span className="label">{new Date().getFullYear()}</span>
       </div>
     </section>
   );

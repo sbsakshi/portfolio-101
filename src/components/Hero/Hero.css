@@ -92,7 +92,19 @@
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-xs);
+}
+
+/* Wrapper exists so the magnetic pull transforms a container, never the
+   CtaButton itself — the button owns its own hover transforms. */
+.hero__magnet {
+  display: inline-flex;
+  will-change: transform;
+}
+
+.hero__location {
+  margin: var(--space-s) 0 0;
 }
 
 .hero__foot {
