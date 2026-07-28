@@ -23,7 +23,8 @@
   --ink-800: #1b1122; /* placeholder tile           */
   --ink-700: #2a1c34; /* strong rule                */
   --ink-600: #3e2b4c; /* rule                       */
-  --ink-400: #6b5b78; /* disabled                   */
+  --ink-400: #6b5b78; /*  3.1:1  DISABLED STATES ONLY — fails 4.5:1,
+                            never use for text a user needs to read */
   --ink-300: #9a8ca6; /*  6.4:1  meta / mono labels */
   --ink-200: #c3b9cc; /* 10.8:1  secondary body     */
   --ink-100: #e6e0ea; /* 15.5:1  body               */

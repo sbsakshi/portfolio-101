@@ -15,12 +15,20 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  display: block;
+}
+
+.flame__reveal picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* object-fit replaces the old transform: scaleX(1.7) scaleY(1.1), which
    stretched the portrait 70% wider than it should be. */
-.flame__base,
 .flame__img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   object-position: bottom center;
 }

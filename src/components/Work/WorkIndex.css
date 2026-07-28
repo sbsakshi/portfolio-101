@@ -43,7 +43,9 @@
   font-family: var(--font-mono);
   font-size: var(--step--1);
   letter-spacing: var(--tr-mono);
-  color: var(--ink-400);
+  /* --ink-300 (6.1:1), not --ink-400 (3.1:1) — this is readable text, and
+     --ink-400 is reserved for genuinely disabled states. */
+  color: var(--ink-300);
   transition: color var(--dur-base) var(--ease-out);
 }
 
@@ -80,7 +82,8 @@
   font-size: var(--step--1);
   letter-spacing: var(--tr-mono);
   text-transform: uppercase;
-  color: var(--ink-400);
+  /* Year and role are information, not decoration — must clear 4.5:1. */
+  color: var(--ink-300);
   white-space: nowrap;
 }
 

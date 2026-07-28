@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import type { RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { readPalette } from "../lib/pixelGrid";
 import "./PortalTransition.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -12,16 +13,9 @@ interface PortalTransitionProps {
   cell?: number;
 }
 
-const PALETTE = [
-  "#150520",
-  "#25093a",
-  "#380f56",
-  "#4d1a76",
-  "#65289b",
-  "#8340c2",
-  "#a967e2",
-  "#d7a8ff",
-];
+/* Palette is read from --violet-100..800 at mount rather than hardcoded,
+   so the canvas and the page cannot drift out of the same design system.
+   See lib/pixelGrid.ts; tokens.css is the source of truth. */
 const BLOOM_RGB = { r: 244, g: 232, b: 255 };
 const CONSUME_END = 0.42;
 const SUBMERGED_END = 0.58;
@@ -32,8 +26,8 @@ function hexToRgb(hex: string) {
   return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
 }
 
-function buildColorLut(): string[][] {
-  const bases = PALETTE.map(hexToRgb);
+function buildColorLut(palette: string[]): string[][] {
+  const bases = palette.map(hexToRgb);
   const lut: string[][] = [];
   for (let p = 0; p < 8; p++) {
     const base = bases[p];
@@ -149,7 +143,7 @@ export default function PortalTransition({ from, to, cell = 24 }: PortalTransiti
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const lut = buildColorLut();
+    const lut = buildColorLut(readPalette());
     let grid = buildGrid(window.innerWidth < 768 ? Math.max(cell, 36) : cell);
     let time = 0;
     let lastTs = performance.now();
@@ -317,13 +311,46 @@ export default function PortalTransition({ from, to, cell = 24 }: PortalTransiti
       }
     }
 
+    /* The loop used to start at mount and run at 60fps for the life of the
+       page, even at p === 0 with the canvas fully transparent — and it did
+       so concurrently with the hero's flame rAF. It now runs only while
+       the trigger is actually active.
+
+       One final frame is drawn on stop so the canvas is left cleared
+       rather than frozen mid-dissolve. */
+    let running = false;
+
     function loop() {
       draw();
       rafId = requestAnimationFrame(loop);
     }
-    rafId = requestAnimationFrame(loop);
+
+    function start() {
+      if (running) return;
+      running = true;
+      lastTs = performance.now();
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function stop() {
+      if (!running) return;
+      running = false;
+      cancelAnimationFrame(rafId);
+      draw();
+    }
+
+    st.scroll(); // sync progressRef before deciding whether to run
+    if (st.isActive) start();
+
+    const gate = ScrollTrigger.create({
+      trigger: fromEl,
+      start: "bottom bottom",
+      end: "+=140%",
+      onToggle: (self) => (self.isActive ? start() : stop()),
+    });
 
     return () => {
+      gate.kill();
       cancelAnimationFrame(rafId);
       clearTimeout(resizeTimer);
       window.removeEventListener("resize", handleResize);

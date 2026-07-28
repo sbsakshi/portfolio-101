@@ -7,6 +7,15 @@ interface FlameRevealProps {
   flameImage: string;
   baseAlt: string;
   loaded: boolean;
+  /** Fired by the real <img>, so nothing is downloaded twice. */
+  onReady: () => void;
+}
+
+/** PNG path in, AVIF/WebP siblings out. Keeps the PNG as the fallback
+    because both layers need alpha. 197 KB -> 12 KB for the base image. */
+function sources(png: string) {
+  const stem = png.replace(/\.png$/, "");
+  return { avif: `${stem}.avif`, webp: `${stem}.webp`, png };
 }
 
 /* The signature effect: a cursor-following radial mask punches through the
@@ -31,9 +40,12 @@ export default function FlameReveal({
   flameImage,
   baseAlt,
   loaded,
+  onReady,
 }: FlameRevealProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const flameRef = useRef<HTMLDivElement>(null);
+  const base = sources(baseImage);
+  const flame = sources(flameImage);
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -148,28 +160,39 @@ export default function FlameReveal({
   return (
     <div className={`flame ${loaded ? "is-loaded" : ""}`} ref={frameRef}>
       {/* Real <img>, not a CSS background. The old build used
-          background-image, which cannot take fetchpriority, decoding,
-          srcset or <picture>. It also needed scaleX(1.7) to fill the
-          column — object-fit does that without distorting the portrait. */}
-      <img
-        className="flame__layer flame__base"
-        src={baseImage}
-        alt={baseAlt}
-        width={1200}
-        height={1600}
-        decoding="async"
-        fetchPriority="high"
-      />
-      <div className="flame__layer flame__reveal" ref={flameRef}>
+          background-image, which cannot take fetchpriority, decoding, or
+          <picture>. It also needed scaleX(1.7) to fill the column —
+          object-fit does that without distorting the portrait. */}
+      <picture className="flame__layer flame__base">
+        <source srcSet={base.avif} type="image/avif" />
+        <source srcSet={base.webp} type="image/webp" />
         <img
           className="flame__img"
-          src={flameImage}
-          alt=""
-          aria-hidden="true"
+          src={base.png}
+          alt={baseAlt}
           width={1200}
           height={1600}
           decoding="async"
+          fetchPriority="high"
+          onLoad={onReady}
+          onError={onReady}
         />
+      </picture>
+
+      <div className="flame__layer flame__reveal" ref={flameRef}>
+        <picture>
+          <source srcSet={flame.avif} type="image/avif" />
+          <source srcSet={flame.webp} type="image/webp" />
+          <img
+            className="flame__img"
+            src={flame.png}
+            alt=""
+            aria-hidden="true"
+            width={1200}
+            height={1600}
+            decoding="async"
+          />
+        </picture>
       </div>
     </div>
   );

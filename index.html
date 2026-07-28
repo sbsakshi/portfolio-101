@@ -36,7 +36,15 @@
       rel="stylesheet"
     />
 
-    <link rel="preload" as="image" href="/images/base.png" fetchpriority="high" />
+    <!-- 12 KB, vs 197 KB for the PNG. type= keeps browsers without AVIF
+         support from downloading it and then also fetching the fallback. -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/base.avif"
+      type="image/avif"
+      fetchpriority="high"
+    />
   </head>
   <body>
     <div id="root"></div>

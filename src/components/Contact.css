@@ -121,6 +121,6 @@
 }
 
 .contact__handle {
-  color: var(--ink-400);
+  color: var(--ink-300); /* 6.1:1 — --ink-400 would be 3.1:1 */
   text-transform: none;
 }

@@ -13,7 +13,11 @@ import About from "./components/About";
 import Contact from "./components/Contact";
 import PortalTransition from "./components/PortalTransition";
 
-const HERO_IMAGES = ["/images/base.png", "/images/flame.png"] as const;
+/* AVIF, matching what <picture> actually resolves to for most visitors —
+   preloading the PNG here would gate the page on a 197 KB file nobody
+   downloads. Browsers without AVIF still decode these fine as a warm-up
+   miss; the 4s timeout covers the worst case. */
+const HERO_IMAGES = ["/images/base.avif", "/images/flame.avif"] as const;
 
 function App() {
   const heroRef = useRef<HTMLDivElement>(null);

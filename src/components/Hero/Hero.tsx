@@ -17,17 +17,6 @@ interface HeroProps {
   scrollTargetRef: RefObject<HTMLDivElement>;
 }
 
-function decodeImage(src: string): Promise<void> {
-  return new Promise((resolve) => {
-    const img = new Image();
-    // Resolve on error too — a missing image must not trap the hero at
-    // opacity 0 forever.
-    img.onload = () => resolve();
-    img.onerror = () => resolve();
-    img.src = src;
-  });
-}
-
 export default function Hero({
   baseImage,
   flameImage,
@@ -43,15 +32,14 @@ export default function Hero({
   const [first, ...rest] = site.name.split(" ");
   const last = rest.join(" ");
 
+  /* `loaded` is driven by FlameReveal's real <img> onLoad rather than a
+     `new Image()` preload. The old approach downloaded the PNGs even
+     though <picture> resolves to AVIF for most browsers — 448 KB nobody
+     rendered. Safety net: reveal anyway after 4s. */
   useEffect(() => {
-    let cancelled = false;
-    Promise.all([decodeImage(baseImage), decodeImage(flameImage)]).then(() => {
-      if (!cancelled) setLoaded(true);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [baseImage, flameImage]);
+    const t = setTimeout(() => setLoaded(true), 4000);
+    return () => clearTimeout(t);
+  }, []);
 
   /* C2: this targets the giant wordmark, a CHILD of .portal-stage.
      PortalTransition writes and clears inline transform/filter on the
@@ -100,6 +88,7 @@ export default function Hero({
           flameImage={flameImage}
           baseAlt={site.name}
           loaded={loaded}
+          onReady={() => setLoaded(true)}
         />
       </div>
 
