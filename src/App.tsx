@@ -2,7 +2,7 @@ import { useRef } from "react";
 import SkipLink from "./components/SkipLink";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
-import HeroSpotlight from "./components/HeroSpotlight";
+import Hero from "./components/Hero/Hero";
 import FeaturedProjects from "./components/FeaturedProjects";
 import ClosingCta from "./components/ClosingCta";
 import PortalTransition from "./components/PortalTransition";
@@ -22,7 +22,7 @@ function App() {
 
       <main id="main" tabIndex={-1}>
         <div className="portal-from" ref={heroRef}>
-          <HeroSpotlight
+          <Hero
             baseImage="/images/base.png"
             flameImage="/images/flame.png"
             scrollTargetRef={heroRef}

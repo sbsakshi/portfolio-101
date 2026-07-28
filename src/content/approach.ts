@@ -41,4 +41,19 @@ export const approach: readonly ApproachItem[] = [
     index: "05",
     statement: "Version your rules as data, or you can't explain last month's score.",
   },
+  {
+    index: "06",
+    statement:
+      "A score you can't trace back to a claim is a number, not a judgement.",
+  },
 ];
+
+/* Other candidates from the Boardroom AI writeup, all strong enough to
+   swap in — pick the ones you'd actually defend out loud:
+
+   "Generic role prompts converge on hedged consensus. Give agents real
+    disagreements or don't bother with more than one."
+   "Evaluating a pitch is not the same as evaluating a business."
+   "Averaging five opinions is how you launder disagreement into nothing."
+   "The thing that gets shared and the thing that gets read have different
+    jobs. Don't make one artifact do both." */

@@ -26,11 +26,10 @@ export const site: SiteContent = {
   // the header nav and the hero CTA row.
   resumeUrl: null,
 
-  // ⚠ CONFIRM: your resume still says YOUR-USERNAME. Entries with an empty
-  // href are filtered out at render, so this ships email-only rather than
-  // shipping dead links. Fill these in and they appear everywhere.
+  // Entries with an empty href are filtered out at render, so a missing
+  // one is never a dead link. ⚠ LinkedIn still needed.
   socials: [
-    { label: "GitHub", handle: "", href: "" },
+    { label: "GitHub", handle: "sbsakshi", href: "https://github.com/sbsakshi" },
     { label: "LinkedIn", handle: "", href: "" },
   ],
 

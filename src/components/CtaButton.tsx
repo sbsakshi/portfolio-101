@@ -3,6 +3,9 @@ import "./CtaButton.css";
 
 interface CtaButtonBaseProps {
   children: string;
+  /** primary = ember fill (--ink-950 text on it is 8.4:1).
+      ghost = 1px --rule border. Never colour alone. */
+  variant?: "primary" | "ghost";
 }
 
 type CtaButtonProps =
@@ -31,7 +34,13 @@ function ArrowIcon() {
   );
 }
 
-export default function CtaButton({ children, href, className, ...rest }: CtaButtonProps) {
+export default function CtaButton({
+  children,
+  href,
+  className,
+  variant = "primary",
+  ...rest
+}: CtaButtonProps) {
   const content = (
     <>
       <span className="cta-fill" aria-hidden="true" />
@@ -42,7 +51,9 @@ export default function CtaButton({ children, href, className, ...rest }: CtaBut
     </>
   );
 
-  const classes = ["cta-button", className].filter(Boolean).join(" ");
+  const classes = ["cta-button", `cta-button--${variant}`, className]
+    .filter(Boolean)
+    .join(" ");
 
   if (href !== undefined) {
     return (

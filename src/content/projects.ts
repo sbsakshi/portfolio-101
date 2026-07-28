@@ -1,16 +1,14 @@
 import type { Project } from "./types";
 
-/* Real projects, taken from the resume. The old Nomad Table / Cited AI SEO
-   / Billing SaaS / Boardroom entries were invented and are gone.
+/* ⚠ CONFIRM: years and statuses are inferred. Statuses use your own labels
+   where you gave them ("in development", "client project").
 
-   ⚠ CONFIRM: years and statuses. The resume dates the experience but not
-   the projects, so the years below are my inference. Statuses come from
-   the resume's own labels ("client project", "personal project",
-   "in development").
+   Ordered strongest-first rather than reverse-chronologically: this is a
+   portfolio, and the first two rows are the ones most visitors read.
 
-   Taglines are compressed from your own bullets — the resume already
-   writes in the register this site wants: specific, declarative, no
-   adjectives doing emotional work. */
+   Taglines are compressed from your own writing. The register is already
+   right in the source material — specific, declarative, no adjectives
+   doing emotional work — so this is mostly cutting, not rewriting. */
 
 export const projects: readonly Project[] = [
   {
@@ -20,17 +18,59 @@ export const projects: readonly Project[] = [
     tagline:
       "Replaced WhatsApp-thread coordination for a multi-city events company.",
     summary:
-      "An internal operations platform covering event creation, volunteer assignment, check-in, post-event review and issue escalation, scoped directly with the founder. Time-based and side-effecting work runs through a Postgres-backed job queue, with jobs enqueued in the same transaction as the state change they follow — so a committed assignment cannot lose its job, and a rollback cannot fire a stray notification.",
+      "An internal operations platform covering event creation, volunteer assignment, check-in, post-event review and issue escalation, scoped directly with the founder. Time-based and side-effecting work runs through a Postgres-backed job queue, with jobs enqueued in the same transaction as the state change they follow — so a committed assignment cannot lose its job, and a rollback cannot fire a stray notification. Volunteer assignment is an explicit state machine with a 24-hour expiry worker, which promotes “never responded” from a silent gap into a state the system acts on.",
     year: "2025",
     role: "Solo · client work",
     stack: ["FastAPI", "PostgreSQL", "Procrastinate", "Next.js"],
-    status: "private",
+    status: "live",
+    links: [
+      {
+        kind: "repo",
+        label: "Code",
+        href: "https://github.com/sbsakshi/small-world",
+      },
+    ],
+    featured: true,
+  },
+  {
+    slug: "boardroom-ai",
+    index: "02",
+    title: "Boardroom AI",
+    tagline:
+      "A panel of AI advisors that genuinely disagree, then a verdict you can audit.",
+    summary:
+      "A multi-agent adversarial advisory board that stress-tests startup ideas through structured expert debate and returns a GO / NO-GO / CONDITIONAL verdict. Built as an explicit state graph — parse_idea → three specialist agents → moderator → debate → synthesis → report — rather than one long prompt chain, so every stage has a typed contract, can be replayed in isolation, and one agent failing degrades a section instead of collapsing the run. The moderator surfaces only the single most consequential conflict and freezes individual scores afterwards, so debate can't quietly launder five opinions into one agreeable average.",
+    year: "2026",
+    role: "Solo",
+    stack: ["Python", "LangGraph", "FastAPI", "Gemini", "React"],
+    status: "wip",
+    links: [
+      {
+        kind: "repo",
+        label: "Code",
+        href: "https://github.com/sbsakshi/boardRoom-AI",
+      },
+    ],
+    featured: true,
+  },
+  {
+    slug: "sentinel",
+    index: "03",
+    title: "Sentinel",
+    tagline:
+      "Audits whether a site is readable by crawlers that don't run JavaScript.",
+    summary:
+      "Three decoupled layers — a multi-profile fetcher, a versioned check engine, and a reporter — so checks can be versioned and audited independently of scoring or UI. Each target is fetched through plain HTTP, headless-rendered and mobile profiles, and the delta between them is treated as a first-class finding. Checks are versioned data rather than hardcoded logic, which buys same-input-same-score reproducibility and a public changelog.",
+    year: "2026",
+    role: "Solo",
+    stack: ["FastAPI", "PostgreSQL", "Playwright", "Next.js"],
+    status: "wip",
     links: [],
     featured: true,
   },
   {
     slug: "regulars",
-    index: "02",
+    index: "04",
     title: "Regulars",
     tagline:
       "Invite-gated dining, where the privacy boundary is a database guarantee.",
@@ -44,17 +84,24 @@ export const projects: readonly Project[] = [
     featured: true,
   },
   {
-    slug: "sentinel",
-    index: "03",
-    title: "Sentinel",
-    tagline: "Audits whether a site is readable by crawlers that don't run JavaScript.",
+    slug: "loyaltyops",
+    index: "05",
+    title: "LoyaltyOps",
+    tagline:
+      "Agent console for memberships and points, with the retention analytics behind it.",
     summary:
-      "Three decoupled layers — a multi-profile fetcher, a versioned check engine, and a reporter — so checks can be versioned and audited independently of scoring or UI. Each target is fetched through plain HTTP, headless-rendered and mobile profiles, and the delta between them is treated as a first-class finding.",
-    year: "2026",
+      "An agent-facing web console for managing customer memberships, reward points and transaction history, with real-time updates for accrual and redemption events. Role-based access control with protected routes separates admin from staff, and analytics dashboards track retention, repeat purchases and engagement. Built around the unglamorous parts — empty states, error handling and CSV export — because that is what operational tools are actually used for.",
+    year: "2025",
     role: "Solo",
-    stack: ["FastAPI", "PostgreSQL", "Playwright", "Next.js"],
-    status: "wip",
-    links: [],
+    stack: ["Next.js 14", "React", "TypeScript", "Tailwind", "PostgreSQL"],
+    status: "live",
+    links: [
+      {
+        kind: "repo",
+        label: "Code",
+        href: "https://github.com/sbsakshi/customer-loyalty-sass",
+      },
+    ],
     featured: true,
   },
 ];

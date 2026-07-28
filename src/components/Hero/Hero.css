@@ -1,0 +1,161 @@
+/* Layout/pin rules for this section live in src/styles/portal-seam.css
+   (.portal-from / .portal-stage). Do not re-add height/sticky here — they
+   are a contract with PortalTransition.tsx, not hero styling. */
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: center;
+  padding-inline: var(--gutter);
+  background: var(--ink-950);
+}
+
+/* z-stack: 0 name → 1 portrait → 2 scrim → 3 copy */
+
+.hero__name {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  z-index: 0;
+  align-self: end;
+  justify-self: center;
+  display: flex;
+  gap: 0.25em;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 125;
+  font-size: var(--step-5);
+  font-weight: 800;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tr-display);
+  white-space: nowrap;
+  user-select: none;
+  /* Outline, not fill — it sits behind the portrait as structure, not text
+     competing for attention. */
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ink-700);
+}
+
+.hero__portrait {
+  grid-column: 6 / -1;
+  grid-row: 1;
+  z-index: 1;
+  align-self: stretch;
+  height: 100%;
+}
+
+.hero__scrim {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  z-index: 2;
+  align-self: stretch;
+  height: 100%;
+  margin-inline: calc(-1 * var(--gutter));
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    var(--ink-950) 0%,
+    color-mix(in oklab, var(--ink-950) 88%, transparent) 34%,
+    transparent 62%
+  );
+}
+
+.hero__copy {
+  grid-column: 1 / span 6;
+  grid-row: 1;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  max-width: 34rem;
+}
+
+.hero__eyebrow {
+  margin: 0;
+}
+
+.hero__headline {
+  margin: 0;
+  font-size: var(--step-4);
+  font-variation-settings: "wdth" 112;
+  font-weight: 800;
+  line-height: var(--lh-tight);
+  letter-spacing: var(--tr-display);
+  color: var(--ink-050); /* 17.4:1 on --ink-950 */
+  text-wrap: balance;
+}
+
+/* SplitText mask wrapper — each line clips its own overflow so the text
+   rises out of nothing rather than fading in place. */
+.split-reveal__line {
+  will-change: transform;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.hero__foot {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  z-index: 3;
+  align-self: end;
+  display: flex;
+  justify-content: space-between;
+  padding-block-end: var(--space-m);
+}
+
+/* ── Mobile ───────────────────────────────────────────────────────────
+   The old build set the portrait to opacity: 0.5 here, which is a
+   surrender rather than a design. It now runs at FULL opacity as a
+   full-bleed bottom band, faded into the page with a mask instead. */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__portrait {
+    grid-column: 1;
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 46svh;
+    margin-inline: calc(-1 * var(--gutter));
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      #000 26%,
+      #000 100%
+    );
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 26%, #000 100%);
+  }
+
+  .hero__copy {
+    grid-column: 1;
+    align-self: start;
+    padding-block-start: 20svh;
+  }
+
+  .hero__headline {
+    font-size: var(--step-3);
+  }
+
+  .hero__name {
+    font-size: var(--step-4);
+    align-self: start;
+    padding-block-start: 12svh;
+  }
+
+  /* Second word is dropped by content, not display:none on a fragment. */
+  .hero__name-last {
+    display: none;
+  }
+
+  .hero__scrim {
+    background: linear-gradient(
+      to bottom,
+      var(--ink-950) 0%,
+      color-mix(in oklab, var(--ink-950) 80%, transparent) 55%,
+      transparent 100%
+    );
+  }
+}
