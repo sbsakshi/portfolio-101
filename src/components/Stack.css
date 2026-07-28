@@ -1,0 +1,56 @@
+.stack {
+  padding-block: var(--space-section);
+  padding-inline: var(--gutter);
+  background: var(--bg);
+}
+
+.stack__inner {
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+.stack__list {
+  margin: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.stack__row {
+  display: grid;
+  grid-template-columns: 12rem 1fr;
+  gap: var(--space-m);
+  align-items: baseline;
+  padding-block: var(--space-m);
+  border-bottom: 1px solid var(--rule);
+}
+
+.stack__label {
+  margin: 0;
+}
+
+.stack__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin: 0;
+}
+
+.stack__chip {
+  padding: var(--space-3xs) var(--space-2xs);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--ink-200);
+}
+
+/* The honest row gets the accent. It is the only one that is an opinion. */
+.stack__row:last-child .stack__label {
+  color: var(--ember-key);
+}
+
+@media (max-width: 640px) {
+  .stack__row {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xs);
+  }
+}

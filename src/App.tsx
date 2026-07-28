@@ -4,12 +4,16 @@ import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
 import Hero from "./components/Hero/Hero";
 import WorkIndex from "./components/Work/WorkIndex";
-import ClosingCta from "./components/ClosingCta";
+import Approach from "./components/Approach";
+import Stack from "./components/Stack";
+import Track from "./components/Track";
+import About from "./components/About";
+import Contact from "./components/Contact";
 import PortalTransition from "./components/PortalTransition";
 
 function App() {
   const heroRef = useRef<HTMLDivElement>(null);
-  const projectsRef = useRef<HTMLElement>(null);
+  const workRef = useRef<HTMLElement>(null);
 
   return (
     <>
@@ -21,6 +25,7 @@ function App() {
       <SiteHeader />
 
       <main id="main" tabIndex={-1}>
+        {/* Above the portal: the finished surface. Cool, airy, one viewport. */}
         <div className="portal-from" ref={heroRef}>
           <Hero
             baseImage="/images/base.png"
@@ -29,20 +34,24 @@ function App() {
           />
         </div>
 
-        {/* Everything past the portal is "the other side": warmer ground,
-            ember as ambient, rules exposed. .register-deep re-maps the
-            semantic tokens only — no component needs a duplicate ruleset.
-            See styles/base.css. */}
+        {/* Past the portal: the other side — the working method. Warmer
+            ground, ember as ambient, rules exposed. .register-deep re-maps
+            the semantic tokens only; no component needs a duplicate
+            ruleset. See styles/base.css. */}
         <div className="register-deep">
-          <WorkIndex ref={projectsRef} />
-          <ClosingCta
-            backgroundImage="/images/night-sky.jpg"
-            mascotImage="/images/lama.png"
-          />
+          <WorkIndex ref={workRef} />
+          <Approach />
+          <Stack />
+          <Track />
+          <About />
+          <Contact />
         </div>
       </main>
 
-      <PortalTransition from={heroRef} to={projectsRef} cell={24} />
+      {/* `to` points at the WorkIndex root, not the register wrapper —
+          C2/C3 apply to the element the portal actually warps. */}
+      <PortalTransition from={heroRef} to={workRef} cell={24} />
+
       <SiteFooter />
     </>
   );

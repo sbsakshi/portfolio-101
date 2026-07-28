@@ -1,0 +1,126 @@
+.contact {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-section) var(--space-4xl);
+  padding-inline: var(--gutter);
+  background: var(--bg);
+}
+
+/* Replaces a 7.9 MB JPEG with ~0 bytes. */
+.contact__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 120%,
+    color-mix(in oklab, var(--violet-400) 55%, transparent) 0%,
+    transparent 70%
+  );
+}
+
+/* Dither overlay — the portal's pixel grid, held still. */
+.contact__dither {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 3px,
+    color-mix(in oklab, var(--ink-950) 60%, transparent) 3px 4px
+  );
+}
+
+.contact__inner {
+  position: relative;
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+.contact__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: 0 0 var(--space-m);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: var(--tr-mono);
+  text-transform: uppercase;
+  color: var(--ink-300);
+}
+
+/* One of only two places --r-full is allowed. */
+.contact__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--r-full);
+  background: var(--ink-600);
+}
+
+.contact__dot.is-open {
+  background: var(--ember-key);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--ember-key) 20%, transparent);
+}
+
+.contact__email {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 112;
+  font-size: var(--step-3);
+  font-weight: 700;
+  letter-spacing: var(--tr-display);
+  line-height: var(--lh-snug);
+  color: var(--fg-display);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+  /* Long addresses must not force a horizontal scrollbar. */
+  overflow-wrap: anywhere;
+}
+
+.contact__email:hover,
+.contact__email:focus-visible {
+  color: var(--ember-key);
+  border-bottom-color: var(--ember-key);
+}
+
+.contact__note {
+  max-width: var(--measure);
+  margin: var(--space-m) 0 0;
+  font-size: var(--step-0);
+  line-height: var(--lh-body);
+  color: var(--ink-300);
+}
+
+.contact__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+  margin: var(--space-xl) 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: var(--tr-mono);
+  text-transform: uppercase;
+}
+
+.contact__socials a {
+  color: var(--ink-200);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  transition: color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.contact__socials a:hover,
+.contact__socials a:focus-visible {
+  color: var(--ember-key);
+  border-bottom-color: var(--ember-key);
+}
+
+.contact__handle {
+  color: var(--ink-400);
+  text-transform: none;
+}
