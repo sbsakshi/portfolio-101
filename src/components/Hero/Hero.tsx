@@ -22,7 +22,8 @@ export default function Hero({
   flameImage,
   scrollTargetRef,
 }: HeroProps) {
-  const nameRef = useRef<HTMLDivElement>(null);
+  const nameRef = useRef<HTMLHeadingElement>(null);
+  const portraitRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
   const magnetRef = useRef<HTMLSpanElement>(null);
   const [loaded, setLoaded] = useState(false);
@@ -41,18 +42,21 @@ export default function Hero({
     return () => clearTimeout(t);
   }, []);
 
-  /* C2: this targets the giant wordmark, a CHILD of .portal-stage.
-     PortalTransition writes and clears inline transform/filter on the
-     stage itself every frame, so tweening the stage would be stomped. */
-  useParallax(nameRef, {
+  /* C2: targets the portrait, a CHILD of .portal-stage. PortalTransition
+     writes and clears inline transform/filter on the stage itself every
+     frame, so tweening the stage would be stomped.
+     The name no longer parallaxes — it is inline copy now, not a
+     decorative background layer, so moving it would shift the reading
+     column as you scroll. */
+  useParallax(portraitRef, {
     trigger: scrollTargetRef,
-    from: "40%",
-    to: "0%",
+    from: "0%",
+    to: "-8%",
     start: "top top",
     end: "bottom bottom",
   });
 
-  // Meta row fades up once the portrait has resolved. The headline handles
+  // Meta row fades up once the portrait has resolved. The name handles
   // itself via SplitReveal — that is the 2-elements-per-view budget.
   useEffect(() => {
     if (!loaded) return;
@@ -75,14 +79,7 @@ export default function Hero({
 
   return (
     <section className="portal-stage hero" id="top">
-      <div className="hero__name" ref={nameRef} aria-hidden="true">
-        <span>{first.toUpperCase()}</span>
-        {/* Dropped on small screens by content, not display:none on a
-            fragment of a text node. */}
-        <span className="hero__name-last">{last.toUpperCase()}</span>
-      </div>
-
-      <div className="hero__portrait">
+      <div className="hero__portrait" ref={portraitRef}>
         <FlameReveal
           baseImage={baseImage}
           flameImage={flameImage}
@@ -100,7 +97,15 @@ export default function Hero({
       <div className="hero__copy" ref={copyRef}>
         <p className="hero__eyebrow label">{site.role}</p>
 
-        <SplitReveal as="h1" className="hero__headline" immediate delay={0.15}>
+        {/* The NAME carries the display size. The tagline used to be the
+            h1 at --step-4, which meant a 15-word sentence rendered at up
+            to 120px and swamped the entire viewport. */}
+        <h1 className="hero__name" ref={nameRef}>
+          <span className="hero__name-line">{first.toUpperCase()}</span>
+          <span className="hero__name-line">{last.toUpperCase()}</span>
+        </h1>
+
+        <SplitReveal as="p" className="hero__tagline" immediate delay={0.35}>
           {site.meta.description.replace(/^Full stack developer\.\s*/, "")}
         </SplitReveal>
 

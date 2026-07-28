@@ -17,7 +17,12 @@ export default function Track() {
 
   const entries = [...track]
     .filter((e) => !e.date.includes("?"))
-    .sort((a, b) => b.date.localeCompare(a.date));
+    // Ongoing roles first, then reverse-chronological within each group.
+    .sort(
+      (a, b) =>
+        Number(Boolean(b.current)) - Number(Boolean(a.current)) ||
+        b.date.localeCompare(a.date)
+    );
 
   useEffect(() => {
     const list = listRef.current;
@@ -60,7 +65,12 @@ export default function Track() {
         <ol className="track__list" ref={listRef}>
           {entries.map((entry) => (
             <li className="track__item" key={entry.date}>
-              <span className="track__date">{entry.date}</span>
+              <span className="track__date">
+                {entry.date}
+                {entry.current && (
+                  <span className="track__present"> — present</span>
+                )}
+              </span>
               <div className="track__body">
                 <p className="track__event">{entry.event}</p>
                 {entry.learned && (

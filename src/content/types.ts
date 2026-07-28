@@ -103,6 +103,9 @@ export interface TrackEntry {
   date: string;
   event: string;
   learned?: string;
+  /** Ongoing. Renders "— present" and always sorts to the top, so the
+      date field can stay a plain sortable stamp. */
+  current?: boolean;
 }
 
 export interface StackGroup {

@@ -6,40 +6,21 @@
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   align-items: center;
+  /* Top padding clears the fixed SiteHeader, which is out of flow. */
+  padding-block: calc(var(--space-4xl) + var(--space-m)) var(--space-2xl);
   padding-inline: var(--gutter);
   background: var(--ink-950);
 }
 
-/* z-stack: 0 name → 1 portrait → 2 scrim → 3 copy */
-
-.hero__name {
-  grid-column: 1 / -1;
-  grid-row: 1;
-  z-index: 0;
-  align-self: end;
-  justify-self: center;
-  display: flex;
-  gap: 0.25em;
-  font-family: var(--font-display);
-  font-variation-settings: "wdth" 125;
-  font-size: var(--step-5);
-  font-weight: 800;
-  line-height: var(--lh-tight);
-  letter-spacing: var(--tr-display);
-  white-space: nowrap;
-  user-select: none;
-  /* Outline, not fill — it sits behind the portrait as structure, not text
-     competing for attention. */
-  color: transparent;
-  -webkit-text-stroke: 1px var(--ink-700);
-}
+/* z-stack: 1 portrait → 2 scrim → 3 copy */
 
 .hero__portrait {
-  grid-column: 6 / -1;
+  grid-column: 7 / -1;
   grid-row: 1;
   z-index: 1;
   align-self: stretch;
   height: 100%;
+  min-height: 0;
 }
 
 .hero__scrim {
@@ -53,40 +34,64 @@
   background: linear-gradient(
     100deg,
     var(--ink-950) 0%,
-    color-mix(in oklab, var(--ink-950) 88%, transparent) 34%,
-    transparent 62%
+    color-mix(in oklab, var(--ink-950) 88%, transparent) 38%,
+    transparent 64%
   );
 }
 
 .hero__copy {
-  grid-column: 1 / span 6;
+  grid-column: 1 / span 7;
   grid-row: 1;
   z-index: 3;
   display: flex;
   flex-direction: column;
-  gap: var(--space-m);
-  max-width: 34rem;
+  align-items: flex-start;
+  gap: var(--space-s);
+  min-width: 0; /* lets long words shrink instead of forcing overflow */
 }
 
 .hero__eyebrow {
   margin: 0;
 }
 
-.hero__headline {
+/* The name is the display element. It is two lines by construction, so it
+   never needs white-space: nowrap and can never force a scrollbar. */
+.hero__name {
+  display: flex;
+  flex-direction: column;
   margin: 0;
   font-size: var(--step-4);
-  font-variation-settings: "wdth" 112;
+  font-variation-settings: "wdth" 118;
   font-weight: 800;
   line-height: var(--lh-tight);
-  letter-spacing: var(--tr-display);
-  color: var(--ink-050); /* 17.4:1 on --ink-950 */
-  text-wrap: balance;
+  letter-spacing: -0.04em;
+  color: var(--fg-display);
+}
+
+.hero__name-line {
+  display: block;
+}
+
+/* The tagline is supporting copy, not the headline. It previously WAS the
+   h1 at --step-4 (up to 120px), which is why a 15-word sentence filled the
+   whole viewport. */
+.hero__tagline {
+  max-width: 30ch;
+  margin: var(--space-2xs) 0 0;
+  font-size: var(--step-1);
+  font-weight: 400;
+  line-height: var(--lh-body);
+  color: var(--ink-200); /* 10.7:1 */
 }
 
 /* SplitText mask wrapper — each line clips its own overflow so the text
    rises out of nothing rather than fading in place. */
 .split-reveal__line {
   will-change: transform;
+}
+
+.hero__meta {
+  margin-block-start: var(--space-s);
 }
 
 .hero__actions {
@@ -114,7 +119,6 @@
   align-self: end;
   display: flex;
   justify-content: space-between;
-  padding-block-end: var(--space-m);
 }
 
 /* ── Mobile ───────────────────────────────────────────────────────────
@@ -124,14 +128,15 @@
 @media (max-width: 900px) {
   .hero {
     grid-template-columns: 1fr;
+    align-items: start;
+    padding-block-start: calc(var(--space-4xl) + var(--space-s));
   }
 
   .hero__portrait {
     grid-column: 1;
     position: absolute;
     inset: auto 0 0 0;
-    height: 46svh;
-    margin-inline: calc(-1 * var(--gutter));
+    height: 44svh;
     -webkit-mask-image: linear-gradient(
       to bottom,
       transparent 0%,
@@ -144,30 +149,27 @@
   .hero__copy {
     grid-column: 1;
     align-self: start;
-    padding-block-start: 20svh;
-  }
-
-  .hero__headline {
-    font-size: var(--step-3);
   }
 
   .hero__name {
-    font-size: var(--step-4);
-    align-self: start;
-    padding-block-start: 12svh;
+    font-size: var(--step-3);
   }
 
-  /* Second word is dropped by content, not display:none on a fragment. */
-  .hero__name-last {
-    display: none;
+  .hero__tagline {
+    max-width: 34ch;
+    font-size: var(--step-0);
   }
 
   .hero__scrim {
     background: linear-gradient(
       to bottom,
       var(--ink-950) 0%,
-      color-mix(in oklab, var(--ink-950) 80%, transparent) 55%,
+      color-mix(in oklab, var(--ink-950) 82%, transparent) 58%,
       transparent 100%
     );
+  }
+
+  .hero__foot {
+    display: none; /* the portrait band occupies this space on mobile */
   }
 }

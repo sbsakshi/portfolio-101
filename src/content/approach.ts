@@ -1,59 +1,53 @@
 import type { ApproachItem } from "./types";
 
-/* These are compressed from your own resume bullets — they are opinions
-   you already hold and have already shipped, not invented filler:
+/* Every statement is Sakshi's own, compressed. Sources:
+   01, 03, 05  ← the "allergic to generic" / applied-psychology writeup
+   02, 04, 06  ← resume bullets and the Boardroom AI teardown
 
-     01 ← "Enforced role-scoped access at the query layer rather than by
-           hiding UI"
-     02 ← "making the privacy boundary a data guarantee the client cannot
-           leak around"
-     03 ← "promoting 'never responded' from a silent gap into a state the
-           system acts on"
-     04 ← "moving one-time friction onto the host instead of permanent
-           ambiguity into the data model"
-     05 ← "Modeled checks as versioned data rather than hardcoded logic"
+   Deliberately alternates design-psychology and engineering, because the
+   combination is the actual position: someone who argues about cognitive
+   load AND about where access control lives. Either alone is common;
+   both together is not.
 
-   Edit freely, but keep them short, declarative, and defensible. At least
-   one should be mildly contentious — an opinion nobody could disagree
-   with is a platitude, and platitudes are what make a portfolio read as
-   generated. */
+   Rules if you edit: short, declarative, defensible. At least one should
+   be mildly contentious — an opinion nobody could disagree with is a
+   platitude, and platitudes are what make a portfolio read as generated. */
 
 export const approach: readonly ApproachItem[] = [
   {
     index: "01",
-    statement: "Access control belongs in the query layer, not in hidden UI.",
+    statement: "If it looks like every other landing page, it's wrong.",
   },
   {
     index: "02",
-    statement:
-      "If a client bug can break your privacy rule, it was never a privacy rule.",
+    statement: "Access control belongs in the query layer, not in hidden UI.",
   },
   {
     index: "03",
-    statement: "“Never responded” is a state. Make the system act on it.",
+    statement:
+      "One extra click loses a third of your users. Design like that's true, because it is.",
   },
   {
     index: "04",
     statement:
-      "One-time friction for the user beats permanent ambiguity in the data model.",
+      "If a client bug can break your privacy rule, it was never a privacy rule.",
   },
   {
     index: "05",
-    statement: "Version your rules as data, or you can't explain last month's score.",
+    statement: "First principles, not frameworks-of-the-month.",
   },
   {
     index: "06",
-    statement:
-      "A score you can't trace back to a claim is a number, not a judgement.",
+    statement: "“Never responded” is a state. Make the system act on it.",
   },
 ];
 
-/* Other candidates from the Boardroom AI writeup, all strong enough to
-   swap in — pick the ones you'd actually defend out loud:
+/* Bench — all strong enough to swap in:
 
-   "Generic role prompts converge on hedged consensus. Give agents real
-    disagreements or don't bother with more than one."
-   "Evaluating a pitch is not the same as evaluating a business."
-   "Averaging five opinions is how you launder disagreement into nothing."
-   "The thing that gets shared and the thing that gets read have different
-    jobs. Don't make one artifact do both." */
+   "Every UI decision is a bet on how a mind will react. Make it deliberately."
+   "I'd rather spend a week thinking than a month rebuilding."
+   "Good interfaces don't look good. They feel inevitable."
+   "One-time friction for the user beats permanent ambiguity in the data model."
+   "Version your rules as data, or you can't explain last month's score."
+   "A score you can't trace back to a claim is a number, not a judgement."
+   "Averaging five opinions is how you launder disagreement into nothing." */

@@ -27,10 +27,14 @@ export const site: SiteContent = {
   resumeUrl: null,
 
   // Entries with an empty href are filtered out at render, so a missing
-  // one is never a dead link. ⚠ LinkedIn still needed.
+  // one is never a dead link.
   socials: [
     { label: "GitHub", handle: "sbsakshi", href: "https://github.com/sbsakshi" },
-    { label: "LinkedIn", handle: "", href: "" },
+    {
+      label: "LinkedIn",
+      handle: "sakshi-bansal",
+      href: "https://www.linkedin.com/in/sakshi-bansal-6114b6289/",
+    },
   ],
 
   nav: [
