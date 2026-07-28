@@ -118,13 +118,14 @@ export default function Hero({
               Email me
             </CtaButton>
           </div>
-          <p className="hero__location label">{site.location}</p>
         </div>
       </div>
 
+      {/* Own grid row — it used to share row 1 with the copy column and
+          collided with it whenever the copy ran tall. */}
       <div className="hero__foot" aria-hidden="true">
-        <span className="label">Scroll</span>
-        <span className="label">{new Date().getFullYear()}</span>
+        <span className="label">Scroll ↓</span>
+        <span className="label">{site.location}</span>
       </div>
     </section>
   );
