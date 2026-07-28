@@ -1,0 +1,22 @@
+/* Visible only on keyboard focus. Sits above the portal canvas (9998) so
+   it is never covered mid-transition. */
+.skip-link {
+  position: fixed;
+  top: var(--space-s);
+  left: var(--space-s);
+  z-index: calc(var(--z-preloader) + 1);
+  padding: var(--space-2xs) var(--space-s);
+  background: var(--ember-key);
+  color: var(--ink-950);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: var(--tr-mono);
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: var(--r-md);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}

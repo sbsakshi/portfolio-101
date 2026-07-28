@@ -23,32 +23,6 @@ function preloadImage(src: string): Promise<void> {
   });
 }
 
-function MenuIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M4 6H20M4 12H20M4 18H20"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path
-        d="M6 6L18 18M18 6L6 18"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 export default function HeroSpotlight({
   baseImage,
   flameImage,
@@ -57,7 +31,6 @@ export default function HeroSpotlight({
   const flameLayerRef = useRef<HTMLDivElement>(null);
   const nameRef = useRef<HTMLDivElement>(null);
   const [imagesLoaded, setImagesLoaded] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
 
   // Was framer-motion useScroll + useTransform. C2: this targets the giant
   // wordmark, a CHILD of .portal-stage — never the stage itself.
@@ -146,35 +119,10 @@ export default function HeroSpotlight({
     <section className="portal-stage hero" id="top">
         {!imagesLoaded && <div className="hero-skeleton" aria-hidden="true" />}
 
-        <nav className="hero-nav">
-          <a href="#top" className="hero-logo" aria-label="Home">
-            {site.shortName}
-          </a>
-          <button
-            type="button"
-            className="hero-menu-toggle"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((open) => !open)}
-          >
-            {menuOpen ? <CloseIcon /> : <MenuIcon />}
-          </button>
-
-          {/* Replaced wholesale by SiteHeader in Phase 5, which moves the nav
-              out of the hero (required by C1 — see styles/portal-seam.css). */}
-          <div className={`hero-nav-menu ${menuOpen ? "hero-nav-menu--open" : ""}`}>
-            {site.nav.map((item) => (
-              <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
-                {item.label}
-              </a>
-            ))}
-            {site.resumeUrl && (
-              <a href={site.resumeUrl} onClick={() => setMenuOpen(false)}>
-                Resume
-              </a>
-            )}
-          </div>
-        </nav>
+        {/* The nav that used to live here is now SiteHeader, rendered as a
+            sibling of .portal-from. Required by C1: this element gets
+            filter: blur() during the transition, which would re-anchor any
+            position:fixed descendant. */}
 
         <div className={`hero-content ${imagesLoaded ? "hero-content--visible" : ""}`}>
           <div className="hero-name-bg" ref={nameRef} aria-hidden="true">

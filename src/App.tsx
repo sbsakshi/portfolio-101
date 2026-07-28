@@ -1,4 +1,7 @@
 import { useRef } from "react";
+import SkipLink from "./components/SkipLink";
+import SiteHeader from "./components/SiteHeader";
+import SiteFooter from "./components/SiteFooter";
 import HeroSpotlight from "./components/HeroSpotlight";
 import FeaturedProjects from "./components/FeaturedProjects";
 import ClosingCta from "./components/ClosingCta";
@@ -10,23 +13,31 @@ function App() {
 
   return (
     <>
-      {/* .portal-from is the portal's pinned stage — see styles/portal-seam.css.
-          It lives here, not inside HeroSpotlight, so rebuilding the hero
-          cannot disturb the pin math. */}
-      <div className="portal-from" ref={heroRef}>
-        <HeroSpotlight
-          baseImage="/images/base.png"
-          flameImage="/images/flame.png"
-          scrollTargetRef={heroRef}
+      <SkipLink />
+      {/* C1: SiteHeader is position:fixed and MUST stay a sibling of
+          .portal-from. PortalTransition blurs the hero root, which creates
+          a containing block — a fixed descendant would re-anchor to the
+          hero mid-transition. See styles/portal-seam.css. */}
+      <SiteHeader />
+
+      <main id="main" tabIndex={-1}>
+        <div className="portal-from" ref={heroRef}>
+          <HeroSpotlight
+            baseImage="/images/base.png"
+            flameImage="/images/flame.png"
+            scrollTargetRef={heroRef}
+          />
+        </div>
+
+        <FeaturedProjects containerRef={projectsRef} />
+        <ClosingCta
+          backgroundImage="/images/night-sky.jpg"
+          mascotImage="/images/lama.png"
         />
-      </div>
-      <FeaturedProjects containerRef={projectsRef} />
+      </main>
+
       <PortalTransition from={heroRef} to={projectsRef} cell={24} />
-      {/* The two counter-tilted marquees are gone. Scrolling ribbons on a
-          timer are a 2021 template cliché, and they were two more infinite
-          loops. Rhythm now comes from the numbered work index and the
-          portal itself. */}
-      <ClosingCta backgroundImage="/images/night-sky.jpg" mascotImage="/images/lama.png" />
+      <SiteFooter />
     </>
   );
 }

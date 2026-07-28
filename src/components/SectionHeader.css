@@ -1,0 +1,36 @@
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin-bottom: var(--space-2xl);
+}
+
+.section-header__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  margin: 0;
+}
+
+.section-header__slash {
+  color: var(--ink-600);
+}
+
+/* The heading reveals from behind this, so the line appears to rise out of
+   nothing rather than fading in place. */
+.section-header__mask {
+  overflow: hidden;
+}
+
+.section-header__heading {
+  font-size: var(--step-3);
+  line-height: var(--lh-snug);
+}
+
+.section-header__lead {
+  max-width: var(--measure);
+  margin: 0;
+  color: var(--ink-200);
+  font-size: var(--step-1);
+  line-height: var(--lh-body);
+}

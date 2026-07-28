@@ -1,0 +1,141 @@
+.site-header {
+  position: fixed; /* C1: must be a sibling of .portal-from */
+  inset-inline: 0;
+  top: 0;
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  padding: var(--space-m) var(--gutter);
+  mix-blend-mode: difference; /* stays legible over hero art and page ground */
+}
+
+.site-header__mark {
+  font-family: var(--font-mark);
+  font-size: var(--step--1);
+  line-height: 1;
+  color: var(--ink-050);
+  text-decoration: none;
+}
+
+.site-header__nav {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .site-header__nav {
+    display: block;
+  }
+  .site-header__toggle {
+    display: none;
+  }
+}
+
+.site-header__list {
+  display: flex;
+  gap: var(--space-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header__link {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: var(--tr-mono);
+  text-transform: uppercase;
+  color: var(--ink-050);
+  text-decoration: none;
+}
+
+/* Ember rule wipes in from the left — the site's one hover gesture,
+   reused on work rows. */
+.site-header__link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -4px;
+  height: 1px;
+  background: var(--ember-key);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.site-header__link:hover::after,
+.site-header__link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.site-header__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--ink-600);
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--ink-050);
+  cursor: pointer;
+}
+
+/* ── Mobile panel ─────────────────────────────────────────────────────── */
+
+.site-header__panel {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-xl);
+  padding: var(--gutter);
+  background: var(--ink-950);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-base) var(--ease-out),
+    visibility var(--dur-base);
+}
+
+.site-header__panel.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.site-header__panel ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header__panel a {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" var(--wdth-display);
+  font-size: var(--step-3);
+  font-weight: 700;
+  letter-spacing: var(--tr-display);
+  color: var(--ink-050);
+  text-decoration: none;
+}
+
+.site-header__panel-email {
+  font-family: var(--font-mono) !important;
+  font-size: var(--step--1) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--tr-mono) !important;
+  color: var(--ember-key) !important;
+}
+
+@media (min-width: 900px) {
+  .site-header__panel {
+    display: none;
+  }
+}
