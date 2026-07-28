@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import type { Ref } from "react";
+import type { RefObject } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import AnimatedHeadline from "./AnimatedHeadline";
 import CtaButton from "./CtaButton";
-import { mergeRefs } from "../lib/mergeRefs";
 import "./HeroSpotlight.css";
 
 interface HeroSpotlightProps {
   baseImage: string;
   flameImage: string;
-  containerRef?: Ref<HTMLDivElement>;
+  /** The .portal-from element that owns this hero's scroll range.
+      Owned by App so the portal contract stays out of this component. */
+  scrollTargetRef: RefObject<HTMLDivElement>;
 }
 
 function preloadImage(src: string): Promise<void> {
@@ -47,14 +48,17 @@ function CloseIcon() {
   );
 }
 
-export default function HeroSpotlight({ baseImage, flameImage, containerRef }: HeroSpotlightProps) {
+export default function HeroSpotlight({
+  baseImage,
+  flameImage,
+  scrollTargetRef,
+}: HeroSpotlightProps) {
   const flameLayerRef = useRef<HTMLDivElement>(null);
-  const wrapperRef = useRef<HTMLDivElement>(null);
   const [imagesLoaded, setImagesLoaded] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const { scrollYProgress } = useScroll({
-    target: wrapperRef,
+    target: scrollTargetRef,
     offset: ["start start", "end end"],
   });
   const nameY = useTransform(scrollYProgress, [0, 1], ["45%", "0%"]);
@@ -133,8 +137,7 @@ export default function HeroSpotlight({ baseImage, flameImage, containerRef }: H
   }, []);
 
   return (
-    <div className="hero-scroll-wrapper" ref={mergeRefs(wrapperRef, containerRef)}>
-      <section className="hero" id="top">
+    <section className="portal-stage hero" id="top">
         {!imagesLoaded && <div className="hero-skeleton" aria-hidden="true" />}
 
         <nav className="hero-nav">
@@ -198,7 +201,6 @@ export default function HeroSpotlight({ baseImage, flameImage, containerRef }: H
             </CtaButton>
           </div>
         </div>
-      </section>
-    </div>
+    </section>
   );
 }

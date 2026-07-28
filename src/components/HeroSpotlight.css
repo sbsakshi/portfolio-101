@@ -1,19 +1,8 @@
-.hero-scroll-wrapper {
-  position: relative;
-  height: 200vh;
-  /* .hero is sticky and only ever shows the top 100vh of this 200vh box;
-     the other 100vh is scroll room, not real content. Pull the next
-     section up by that amount so it isn't pushed a full viewport past
-     where the portal transition hands off to it. */
-  margin-bottom: -100vh;
-}
+/* Layout/pin rules for this section live in src/styles/portal-seam.css
+   (.portal-from / .portal-stage). Do not re-add them here — they are a
+   contract with PortalTransition.tsx, not hero styling. */
 
 .hero {
-  position: sticky;
-  top: 0;
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
   background: #8b7d70;
 }
 

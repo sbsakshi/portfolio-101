@@ -1,0 +1,146 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   DESIGN TOKENS — the single source of truth for every value on this site.
+
+   Colour thesis: violet and ember are NOT two accents. They sit on one
+   lightness/chroma rung, two hues — oklch(0.72 0.16 300) and
+   oklch(0.72 0.16 55) — so they read as siblings rather than a collision.
+   The neutral ramp is violet-tinted (h≈300, C≈0.02), not grey, so the
+   portal's darkest stop (#150520) lands one step above the page background
+   instead of as a foreign object on black.
+
+     violet = ambient / structural   (portal, glows, rules, dither)
+     ember  = focal / interactive    (links, primary CTA, focus ring)
+
+   Never both at equal emphasis in one viewport. The `.register-deep` flip
+   in base.css is precisely a swap of which one is ambient.
+   ───────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── ink: violet-tinted neutral ramp ─────────────────────────────────
+     Contrast ratios in comments are measured against --ink-950.        */
+  --ink-950: #0d0414; /* page ground                */
+  --ink-900: #120b18; /* raised surface / register-deep ground */
+  --ink-800: #1b1122; /* placeholder tile           */
+  --ink-700: #2a1c34; /* strong rule                */
+  --ink-600: #3e2b4c; /* rule                       */
+  --ink-400: #6b5b78; /* disabled                   */
+  --ink-300: #9a8ca6; /*  6.4:1  meta / mono labels */
+  --ink-200: #c3b9cc; /* 10.8:1  secondary body     */
+  --ink-100: #e6e0ea; /* 15.5:1  body               */
+  --ink-050: #f5f2f7; /* 17.4:1  display            */
+
+  /* ── violet: ambient.
+     --violet-100..800 are byte-identical to the PALETTE array in
+     PortalTransition.tsx. Keep them in sync — Phase 10 makes the canvas
+     read these at runtime so drift becomes impossible.                 */
+  --violet-100: #150520;
+  --violet-200: #25093a;
+  --violet-300: #380f56;
+  --violet-400: #4d1a76;
+  --violet-500: #65289b;
+  --violet-600: #8340c2;
+  --violet-700: #a967e2;
+  --violet-800: #d7a8ff;
+  --violet-bloom: #f4e8ff; /* == BLOOM_RGB {244,232,255} */
+  --violet-key: #b98cff; /*  7.9:1 */
+
+  /* ── ember: focal. same L/C rung as --violet-key, hue 55 ───────────── */
+  --ember-key: #f0913f; /*  8.4:1 */
+  --ember-dim: #c2712f;
+  --ember-soft: #f8c79a;
+
+  /* ── semantic aliases — components use THESE, never the ramps above ── */
+  --bg: var(--ink-950);
+  --bg-raised: var(--ink-900);
+  --fg: var(--ink-100);
+  --fg-display: var(--ink-050);
+  --fg-muted: var(--ink-300);
+  --accent: var(--ember-key);
+  --accent-ink: var(--ink-950); /* text ON an ember fill — 8.4:1 */
+  --ambient: var(--violet-key);
+  --rule: var(--ink-700);
+  --focus: var(--ember-key);
+  --label-color: var(--ink-300);
+
+  /* ── type ───────────────────────────────────────────────────────────
+     Archivo carries display AND body from one family: its variable wdth
+     axis gives the wide grotesk, and it has real 600/700/800 weights.
+     (Press Start 2P ships only 400 — that is why every heading on the
+     old site was faux-bolded and smeared.)                             */
+  --font-display: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-mark: "Press Start 2P", var(--font-mono); /* logo glyphs ONLY */
+
+  --wdth-display: 118;
+  --wdth-body: 100;
+
+  /* fluid scale, 360px → 1440px */
+  --step--2: 0.6875rem; /* 11    mono micro        */
+  --step--1: clamp(0.75rem, 0.71rem + 0.18vw, 0.875rem); /* 12→14 mono label */
+  --step-0: clamp(1rem, 0.95rem + 0.22vw, 1.125rem); /* 16→18 body        */
+  --step-1: clamp(1.125rem, 1.03rem + 0.42vw, 1.375rem); /* 18→22 lead     */
+  --step-2: clamp(1.5rem, 1.28rem + 0.98vw, 2rem); /* 24→32 row title      */
+  --step-3: clamp(2rem, 1.53rem + 2.1vw, 3.25rem); /* 32→52 section        */
+  --step-4: clamp(3rem, 1.4rem + 7.1vw, 7.5rem); /* 48→120 hero            */
+  --step-5: clamp(4rem, -1.2rem + 23vw, 16rem); /* giant outline name      */
+
+  --lh-tight: 0.92;
+  --lh-snug: 1.12;
+  --lh-body: 1.55;
+  --tr-display: -0.03em;
+  --tr-mono: 0.14em; /* mono labels are always uppercase + tracked */
+
+  /* ── space: 4px base ────────────────────────────────────────────────── */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-4xl: 8rem;
+  --space-section: clamp(4rem, 9vw, 9rem);
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+
+  /* ── ONE radius scale. Square is the default; --r-full is reserved
+        for the logo mark and the availability dot, nothing else. ─────── */
+  --r-0: 0;
+  --r-sm: 2px;
+  --r-md: 4px;
+  --r-full: 999px;
+
+  /* ── layout ─────────────────────────────────────────────────────────── */
+  --content-max: 76rem;
+  --content-narrow: 46rem;
+  --measure: 68ch;
+
+  /* ── motion ─────────────────────────────────────────────────────────── */
+  --dur-instant: 120ms;
+  --dur-fast: 200ms; /* hover          */
+  --dur-base: 300ms; /* state change   */
+  --dur-slow: 500ms; /* scroll reveal  */
+  --dur-slower: 900ms; /* hero entrance  */
+  --stagger: 60ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-over: cubic-bezier(0.34, 1.56, 0.64, 1); /* the ONE overshoot */
+
+  /* ── portal contract — see src/styles/portal-seam.css ───────────────── */
+  --portal-scroll-room: 100vh;
+  --portal-cell: 24px;
+  --portal-cell-mobile: 36px;
+  --portal-z-canvas: 9998;
+  --portal-z-to: 9997;
+
+  /* ── hero flame mask ────────────────────────────────────────────────── */
+  --flame-radius: clamp(130px, 20vw, 260px);
+  --flame-feather: 55%;
+
+  /* ── z-index ladder (below the portal, which owns 9997+) ────────────── */
+  --z-header: 100;
+  --z-cursor: 9999;
+  --z-preloader: 10000;
+}

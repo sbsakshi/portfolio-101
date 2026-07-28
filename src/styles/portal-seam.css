@@ -1,0 +1,57 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   PORTAL SEAM — CONTRACT. Read PortalTransition.tsx before editing this.
+
+   These rules are NOT hero styling. They are portal plumbing that used to
+   live in HeroSpotlight.css, where a layout change could silently break
+   the signature transition. They are isolated here so the hero can be
+   rebuilt freely inside .portal-stage without touching the pin math.
+
+   HOW IT WORKS
+   PortalTransition pins `from` with:
+       start: "bottom bottom", end: "+=140%", pin: true, scrub: true
+
+   .portal-from is one viewport of visible stage plus --portal-scroll-room
+   of PHANTOM scroll — room for the sticky stage to be scrubbed through.
+   That phantom room is not real content, so the negative margin cancels
+   it; otherwise `to` would be pushed a full viewport past the point where
+   the transition hands off to it.
+
+       height        = 100vh + room     ← gives the scrub somewhere to go
+       margin-bottom = -room            ← cancels it for the next section
+
+   These three values move together or not at all.
+
+   WHY vh AND NOT svh/dvh
+   PortalTransition's canvas sizes itself from window.innerHeight. On
+   mobile, svh/dvh track the collapsing URL bar but innerHeight does not,
+   so the two drift apart mid-scroll and the dissolve tears. Anything the
+   portal pins stays in vh. ScrollTrigger.config({ ignoreMobileResize })
+   in main.tsx is the correct fix for the resulting URL-bar jitter.
+   Sections below the portal may use svh/dvh freely.
+
+   THREE CONSTRAINTS THIS CONTRACT DOES NOT SOLVE (see PortalTransition.tsx)
+   C1  applyWarp sets filter: blur() on the `from` root, which creates a
+       containing block. A position:fixed site header must therefore be a
+       SIBLING of .portal-from, never a descendant, or it re-anchors to
+       the hero mid-transition.
+   C2  applyWarp writes AND clears inline transform/filter on both roots
+       every frame. Never point GSAP at .portal-from > .portal-stage or at
+       the `to` section root — animate their children instead.
+   C3  `to` is promoted to position:fixed; inset:0 for the whole
+       transition, so its first viewport must be self-contained at exactly
+       100vh: no sticky children, no dependence on document scroll.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.portal-from {
+  position: relative;
+  height: calc(100vh + var(--portal-scroll-room));
+  margin-bottom: calc(-1 * var(--portal-scroll-room));
+}
+
+.portal-from > .portal-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}

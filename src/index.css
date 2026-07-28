@@ -1,12 +1,5 @@
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  background-color: #000;
-}
+/* Element defaults. Everything here reads from tokens.css.
+   Component-scoped styles live next to their component. */
 
 h1,
 h2,
@@ -14,6 +7,20 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Press Start 2P", system-ui, sans-serif;
-  line-height: 1.4;
+  margin: 0;
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" var(--wdth-display);
+  font-weight: 700;
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tr-display);
+  color: var(--fg-display);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
 }

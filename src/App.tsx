@@ -11,11 +11,16 @@ function App() {
 
   return (
     <>
-      <HeroSpotlight
-        baseImage="/images/base.png"
-        flameImage="/images/flame.png"
-        containerRef={heroRef}
-      />
+      {/* .portal-from is the portal's pinned stage — see styles/portal-seam.css.
+          It lives here, not inside HeroSpotlight, so rebuilding the hero
+          cannot disturb the pin math. */}
+      <div className="portal-from" ref={heroRef}>
+        <HeroSpotlight
+          baseImage="/images/base.png"
+          flameImage="/images/flame.png"
+          scrollTargetRef={heroRef}
+        />
+      </div>
       <FeaturedProjects containerRef={projectsRef} />
       <PortalTransition from={heroRef} to={projectsRef} cell={24} />
       <Marquee keywords={["BUILD", "EXPLORE", "SURVIVE", "CRAFT"]} direction="left" />
