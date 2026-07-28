@@ -1,18 +1,15 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import MagicCard from "./MagicCard";
+import { site, activeSocials } from "../content";
 import "./ClosingCta.css";
 
-interface ContactLink {
-  label: string;
-  href: string;
-}
-
-const contactLinks: ContactLink[] = [
-  { label: "Email", href: "mailto:hello@example.com" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/example" },
-  { label: "GitHub", href: "https://github.com/example" },
-  { label: "Instagram", href: "https://instagram.com/example" },
+/* Email is always real and always first. Socials only appear once they
+   have an href in src/content/site.ts — the old example.com placeholders
+   were dead links pretending to be real. Replaced by Contact in Phase 8. */
+const contactLinks = [
+  { label: site.email, href: `mailto:${site.email}` },
+  ...activeSocials.map((s) => ({ label: s.label, href: s.href })),
 ];
 
 interface ClosingCtaProps {
@@ -47,18 +44,21 @@ export default function ClosingCta({ backgroundImage, mascotImage }: ClosingCtaP
         />
 
         <MagicCard className="closing-cta-card">
-          <p className="closing-cta-eyebrow">Get in touch</p>
-          <h2 className="closing-cta-headline">Let&rsquo;s build something great together.</h2>
+          <p className="closing-cta-eyebrow">{site.availability.label}</p>
+          <h2 className="closing-cta-headline">Have something to build?</h2>
           <p className="closing-cta-copy">
-            Open to freelance work, collaborations, and full-time opportunities.
-            Reach out through any of the channels below and I&rsquo;ll get back to
-            you soon.
+            Email is the fastest way to reach me. Tell me what the problem is
+            and roughly when you need it solved.
           </p>
 
           <ul className="closing-cta-links">
             {contactLinks.map((link, index) => (
               <li key={link.label} className="closing-cta-links-item">
-                <a href={link.href} target="_blank" rel="noreferrer">
+                <a
+                  href={link.href}
+                  target={link.href.startsWith("mailto:") ? undefined : "_blank"}
+                  rel="noreferrer"
+                >
                   {link.label}
                 </a>
                 {index < contactLinks.length - 1 && (

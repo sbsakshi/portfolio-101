@@ -8,51 +8,16 @@ import {
 } from "framer-motion";
 import Shuffle from "./Shuffle";
 import { mergeRefs } from "../lib/mergeRefs";
+import { projects } from "../content";
 import "./FeaturedProjects.css";
 
-interface Project {
-  id: string;
-  title: string;
-  description: string;
-  thumbnail: string;
-  demoUrl: string;
-  repoUrl: string;
-}
+/* Interim wiring only. This whole component is replaced by WorkIndex +
+   ProjectRow in Phase 7; the edits here exist so the site stays honest in
+   between — content comes from src/content and the four thumbnail 404s
+   are gone. */
+type Project = (typeof projects)[number];
 
-const PROJECTS: Project[] = [
-  {
-    id: "nomad-table",
-    title: "Nomad Table",
-    description: "A portal-based fast travel network built with redstone logic.",
-    thumbnail: "/images/projects/nomad-table.png",
-    demoUrl: "#",
-    repoUrl: "#",
-  },
-  {
-    id: "cited-ai-seo",
-    title: "Cited AI SEO",
-    description: "A floating fortress rendered with custom voxel lighting.",
-    thumbnail: "/images/projects/cited-ai-seo.png",
-    demoUrl: "#",
-    repoUrl: "#",
-  },
-  {
-    id: "billing-saas",
-    title: "Billing SaaS",
-    description: "Procedural cave generation with ore-density biomes.",
-    thumbnail: "/images/projects/billing-saas.png",
-    demoUrl: "#",
-    repoUrl: "#",
-  },
-  {
-    id: "boardroom",
-    title: "Boardroom",
-    description: "An NPC trading economy simulation with dynamic pricing.",
-    thumbnail: "/images/projects/boardroom.png",
-    demoUrl: "#",
-    repoUrl: "#",
-  },
-];
+const PROJECTS = projects;
 
 function ExternalLinkIcon() {
   return (
@@ -99,19 +64,37 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         delay: index * 0.3,
       }}
     >
-      <img className="project-card-thumb" src={project.thumbnail} alt={project.title} />
+      {/* A project without a thumbnail is a supported state, not a broken
+          one — see the Project type. Phase 7 replaces this with PixelImage. */}
+      {project.thumbnail ? (
+        <img
+          className="project-card-thumb"
+          src={project.thumbnail}
+          alt={project.thumbnailAlt ?? ""}
+        />
+      ) : (
+        <div className="project-card-thumb project-card-thumb--empty" aria-hidden="true">
+          {project.index}
+        </div>
+      )}
       <h3 className="project-card-title">{project.title}</h3>
-      <p className="project-card-desc">{project.description}</p>
-      <div className="project-card-links">
-        <a href={project.demoUrl} target="_blank" rel="noreferrer" className="project-card-link">
-          <ExternalLinkIcon />
-          Demo
-        </a>
-        <a href={project.repoUrl} target="_blank" rel="noreferrer" className="project-card-link">
-          <RepoIcon />
-          Code
-        </a>
-      </div>
+      <p className="project-card-desc">{project.tagline}</p>
+      {project.links.length > 0 && (
+        <div className="project-card-links">
+          {project.links.map((link) => (
+            <a
+              key={link.kind}
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+              className="project-card-link"
+            >
+              {link.kind === "repo" ? <RepoIcon /> : <ExternalLinkIcon />}
+              {link.label}
+            </a>
+          ))}
+        </div>
+      )}
     </motion.div>
   );
 }
@@ -189,14 +172,14 @@ export default function FeaturedProjects({ containerRef }: FeaturedProjectsProps
           />
         </div>
         <p className="featured-heading-desc">
-          A collection of builds and experiments crafted block by block, from
-          redstone contraptions to full procedural worlds.
+          Four things I built end to end, from the interface down to the
+          database.
         </p>
       </div>
 
       <div className="featured-grid">
         {visibleProjects.map((project, index) => (
-          <ProjectCard key={project.id} project={project} index={index} />
+          <ProjectCard key={project.slug} project={project} index={index} />
         ))}
       </div>
 
@@ -205,7 +188,7 @@ export default function FeaturedProjects({ containerRef }: FeaturedProjectsProps
           <motion.div className="featured-grid featured-grid--expanded">
             {hiddenProjects.map((project, index) => (
               <motion.div
-                key={project.id}
+                key={project.slug}
                 initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 exit={{ opacity: 0, y: 24, filter: "blur(8px)" }}

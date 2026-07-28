@@ -3,6 +3,7 @@ import type { RefObject } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import AnimatedHeadline from "./AnimatedHeadline";
 import CtaButton from "./CtaButton";
+import { site } from "../content";
 import "./HeroSpotlight.css";
 
 interface HeroSpotlightProps {
@@ -142,7 +143,7 @@ export default function HeroSpotlight({
 
         <nav className="hero-nav">
           <a href="#top" className="hero-logo" aria-label="Home">
-            SB
+            {site.shortName}
           </a>
           <button
             type="button"
@@ -154,22 +155,28 @@ export default function HeroSpotlight({
             {menuOpen ? <CloseIcon /> : <MenuIcon />}
           </button>
 
+          {/* Replaced wholesale by SiteHeader in Phase 5, which moves the nav
+              out of the hero (required by C1 — see styles/portal-seam.css). */}
           <div className={`hero-nav-menu ${menuOpen ? "hero-nav-menu--open" : ""}`}>
-            <a href="#top" onClick={() => setMenuOpen(false)}>
-              Home
-            </a>
-            <a href="#projects" onClick={() => setMenuOpen(false)}>
-              Projects
-            </a>
-            <a href="/resume.pdf" onClick={() => setMenuOpen(false)}>
-              Resume
-            </a>
+            {site.nav.map((item) => (
+              <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+                {item.label}
+              </a>
+            ))}
+            {site.resumeUrl && (
+              <a href={site.resumeUrl} onClick={() => setMenuOpen(false)}>
+                Resume
+              </a>
+            )}
           </div>
         </nav>
 
         <div className={`hero-content ${imagesLoaded ? "hero-content--visible" : ""}`}>
           <motion.div className="hero-name-bg" style={{ y: nameY }} aria-hidden="true">
-            SAKSHI <span className="hero-name-bg-last">BANSAL</span>
+            {site.name.split(" ")[0].toUpperCase()}{" "}
+            <span className="hero-name-bg-last">
+              {site.name.split(" ").slice(1).join(" ").toUpperCase()}
+            </span>
           </motion.div>
 
           <div className="hero-portrait">
@@ -186,19 +193,25 @@ export default function HeroSpotlight({
 
           <div className="hero-copy">
             <AnimatedHeadline
-              text="Hi,I'm Sakshi"
+              text={`Hi, I'm ${site.name.split(" ")[0]}`}
               as="h1"
               className="hero-greeting"
             />
             <AnimatedHeadline
-              text="I build products people actually use, from the pixels to the plumbing."
+              text={site.meta.description.replace(/^Product engineer\.\s*/, "")}
               as="h2"
               className="hero-subheading"
               staggerSeconds={0.03}
             />
-            <CtaButton href="/resume.pdf" className="hero-resume-btn">
-              View Resume
-            </CtaButton>
+            {site.resumeUrl ? (
+              <CtaButton href={site.resumeUrl} className="hero-resume-btn">
+                View Resume
+              </CtaButton>
+            ) : (
+              <CtaButton href="#work" className="hero-resume-btn">
+                View work
+              </CtaButton>
+            )}
           </div>
         </div>
     </section>
