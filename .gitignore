@@ -1,0 +1,18 @@
+node_modules
+dist
+dist-ssr
+
+# tsc -b emits these even with noEmit; they are build artifacts, not source
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+
+.DS_Store
+*.local
+.env
+.env.*
+!.env.example
+
+.vscode/*
+!.vscode/extensions.json
+.idea

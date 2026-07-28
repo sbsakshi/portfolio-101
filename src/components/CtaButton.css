@@ -1,0 +1,67 @@
+.cta-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.6rem 0.6rem 1.5rem;
+  border: none;
+  border-radius: 999px;
+  background-color: #f2f0ea;
+  color: #14120f;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cta-fill {
+  position: absolute;
+  inset: 0;
+  background-color: #14120f;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s ease-out;
+  z-index: 0;
+}
+
+.cta-button:hover .cta-fill,
+.cta-button:focus-visible .cta-fill {
+  transform: scaleX(1);
+}
+
+.cta-text {
+  position: relative;
+  z-index: 1;
+  transition: color 0.35s ease-out;
+}
+
+.cta-button:hover .cta-text,
+.cta-button:focus-visible .cta-text {
+  color: #f2f0ea;
+}
+
+.cta-icon {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background-color: #ffb703;
+  color: #14120f;
+  flex-shrink: 0;
+  transition: transform 0.35s ease-out;
+}
+
+.cta-button:hover .cta-icon,
+.cta-button:focus-visible .cta-icon {
+  transform: translateX(4px);
+}
+
+.cta-arrow {
+  display: block;
+}
