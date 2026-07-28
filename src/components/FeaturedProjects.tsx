@@ -1,14 +1,8 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import type { Ref } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
-import Shuffle from "./Shuffle";
 import { mergeRefs } from "../lib/mergeRefs";
 import { projects } from "../content";
+import { useParallax } from "../lib/useParallax";
 import "./FeaturedProjects.css";
 
 /* Interim wiring only. This whole component is replaced by WorkIndex +
@@ -47,23 +41,13 @@ function RepoIcon() {
   );
 }
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+/* The infinite bob (y:[0,-8,0], scale:[1,1.015,1], repeat: Infinity) is
+   gone deliberately. Ambient looping motion is the clearest template tell,
+   and it violates "animate 1-2 key elements per view maximum". Aliveness
+   moves to hover and scroll reveal in Phase 7. */
+function ProjectCard({ project }: { project: Project }) {
   return (
-    <motion.div
-      className="project-card"
-      layout
-      animate={{
-        y: [0, -8, 0],
-        scale: [1, 1.015, 1],
-      }}
-      transition={{
-        duration: 4,
-        repeat: Infinity,
-        repeatType: "mirror",
-        ease: "easeInOut",
-        delay: index * 0.3,
-      }}
-    >
+    <div className="project-card">
       {/* A project without a thumbnail is a supported state, not a broken
           one — see the Project type. Phase 7 replaces this with PixelImage. */}
       {project.thumbnail ? (
@@ -95,7 +79,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           ))}
         </div>
       )}
-    </motion.div>
+    </div>
   );
 }
 
@@ -105,27 +89,16 @@ interface FeaturedProjectsProps {
 
 export default function FeaturedProjects({ containerRef }: FeaturedProjectsProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const [expanded, setExpanded] = useState(false);
+  const cloudRightRef = useRef<HTMLImageElement>(null);
+  const cloudLeftRef = useRef<HTMLImageElement>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
+  useParallax(cloudRightRef, { trigger: sectionRef, from: 0, to: -120 });
+  useParallax(cloudLeftRef, { trigger: sectionRef, from: 0, to: 120 });
 
-  const cloudRightY = useTransform(scrollYProgress, [0, 1], [0, -120]);
-  const cloudLeftY = useTransform(scrollYProgress, [0, 1], [0, 120]);
-
-  const visibleProjects = expanded ? PROJECTS : PROJECTS.slice(0, 2);
-  const hiddenProjects = PROJECTS.slice(2);
-
-  const handleToggle = () => {
-    if (expanded) {
-      sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-      setExpanded(false);
-    } else {
-      setExpanded(true);
-    }
-  };
+  /* The View More / View Less toggle is gone. There are four projects —
+     paginating them was theater, and it was the only exit animation on the
+     site, which is the one thing framer-motion did better than GSAP.
+     Removing it is what makes dropping the dependency cheap. */
 
   return (
     <section
@@ -133,19 +106,19 @@ export default function FeaturedProjects({ containerRef }: FeaturedProjectsProps
       id="projects"
       ref={mergeRefs(sectionRef, containerRef)}
     >
-      <motion.img
+      <img
+        ref={cloudRightRef}
         className="featured-cloud featured-cloud--right"
         src="/images/cloud1.png"
         alt=""
         aria-hidden="true"
-        style={{ y: cloudRightY }}
       />
-      <motion.img
+      <img
+        ref={cloudLeftRef}
         className="featured-cloud featured-cloud--left"
         src="/images/cloud2.png"
         alt=""
         aria-hidden="true"
-        style={{ y: cloudLeftY }}
       />
 
       <div className="featured-heading">
@@ -156,20 +129,7 @@ export default function FeaturedProjects({ containerRef }: FeaturedProjectsProps
             alt=""
             aria-hidden="true"
           />
-          <Shuffle
-            text="Featured Projects"
-            tag="h2"
-            className="featured-heading-title"
-            shuffleDirection="right"
-            duration={0.35}
-            animationMode="evenodd"
-            shuffleTimes={1}
-            ease="power3.out"
-            stagger={0.03}
-            threshold={0.2}
-            triggerOnce={true}
-            triggerOnHover={true}
-          />
+          <h2 className="featured-heading-title">Selected work</h2>
         </div>
         <p className="featured-heading-desc">
           Four things I built end to end, from the interface down to the
@@ -178,36 +138,10 @@ export default function FeaturedProjects({ containerRef }: FeaturedProjectsProps
       </div>
 
       <div className="featured-grid">
-        {visibleProjects.map((project, index) => (
-          <ProjectCard key={project.slug} project={project} index={index} />
+        {PROJECTS.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
         ))}
       </div>
-
-      <AnimatePresence>
-        {expanded && (
-          <motion.div className="featured-grid featured-grid--expanded">
-            {hiddenProjects.map((project, index) => (
-              <motion.div
-                key={project.slug}
-                initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                exit={{ opacity: 0, y: 24, filter: "blur(8px)" }}
-                transition={{
-                  duration: 0.4,
-                  delay: index * 0.12,
-                  ease: "easeOut",
-                }}
-              >
-                <ProjectCard project={project} index={index + 2} />
-              </motion.div>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <button type="button" className="featured-toggle" onClick={handleToggle}>
-        {expanded ? "View Less" : "View More"}
-      </button>
     </section>
   );
 }

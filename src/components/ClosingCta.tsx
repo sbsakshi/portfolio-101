@@ -1,7 +1,7 @@
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
 import MagicCard from "./MagicCard";
 import { site, activeSocials } from "../content";
+import { useParallax } from "../lib/useParallax";
 import "./ClosingCta.css";
 
 /* Email is always real and always first. Socials only appear once they
@@ -19,18 +19,16 @@ interface ClosingCtaProps {
 
 export default function ClosingCta({ backgroundImage, mascotImage }: ClosingCtaProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const bgRef = useRef<HTMLDivElement>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
+  useParallax(bgRef, { trigger: sectionRef, from: "-10%", to: "10%" });
 
   return (
     <section className="closing-cta" id="contact" ref={sectionRef}>
-      <motion.div
+      <div
+        ref={bgRef}
         className="closing-cta-bg"
-        style={{ backgroundImage: `url(${backgroundImage})`, y: bgY }}
+        style={{ backgroundImage: `url(${backgroundImage})` }}
         aria-hidden="true"
       />
       <div className="closing-cta-fade" aria-hidden="true" />

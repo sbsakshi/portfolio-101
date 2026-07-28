@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import HeroSpotlight from "./components/HeroSpotlight";
-import Marquee from "./components/Marquee";
 import FeaturedProjects from "./components/FeaturedProjects";
 import ClosingCta from "./components/ClosingCta";
 import PortalTransition from "./components/PortalTransition";
@@ -23,8 +22,10 @@ function App() {
       </div>
       <FeaturedProjects containerRef={projectsRef} />
       <PortalTransition from={heroRef} to={projectsRef} cell={24} />
-      <Marquee keywords={["BUILD", "EXPLORE", "SURVIVE", "CRAFT"]} direction="left" />
-      <Marquee keywords={["BUILD", "EXPLORE", "SURVIVE", "CRAFT"]} direction="right" />
+      {/* The two counter-tilted marquees are gone. Scrolling ribbons on a
+          timer are a 2021 template cliché, and they were two more infinite
+          loops. Rhythm now comes from the numbered work index and the
+          portal itself. */}
       <ClosingCta backgroundImage="/images/night-sky.jpg" mascotImage="/images/lama.png" />
     </>
   );

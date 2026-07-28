@@ -119,7 +119,7 @@
   z-index: 0;
   margin: 0;
   text-align: center;
-  transform: translateY(45%);
+  /* Y is owned by useParallax (GSAP). Do not set transform here. */
   font-size: clamp(5rem, 15vw, 12rem);
   font-weight: 800;
   line-height: 1;

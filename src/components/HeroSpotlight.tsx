@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import type { RefObject } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
 import AnimatedHeadline from "./AnimatedHeadline";
 import CtaButton from "./CtaButton";
 import { site } from "../content";
+import { useParallax } from "../lib/useParallax";
 import "./HeroSpotlight.css";
 
 interface HeroSpotlightProps {
@@ -55,14 +55,19 @@ export default function HeroSpotlight({
   scrollTargetRef,
 }: HeroSpotlightProps) {
   const flameLayerRef = useRef<HTMLDivElement>(null);
+  const nameRef = useRef<HTMLDivElement>(null);
   const [imagesLoaded, setImagesLoaded] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const { scrollYProgress } = useScroll({
-    target: scrollTargetRef,
-    offset: ["start start", "end end"],
+  // Was framer-motion useScroll + useTransform. C2: this targets the giant
+  // wordmark, a CHILD of .portal-stage — never the stage itself.
+  useParallax(nameRef, {
+    trigger: scrollTargetRef,
+    from: "45%",
+    to: "0%",
+    start: "top top",
+    end: "bottom bottom",
   });
-  const nameY = useTransform(scrollYProgress, [0, 1], ["45%", "0%"]);
 
   useEffect(() => {
     let cancelled = false;
@@ -172,12 +177,12 @@ export default function HeroSpotlight({
         </nav>
 
         <div className={`hero-content ${imagesLoaded ? "hero-content--visible" : ""}`}>
-          <motion.div className="hero-name-bg" style={{ y: nameY }} aria-hidden="true">
+          <div className="hero-name-bg" ref={nameRef} aria-hidden="true">
             {site.name.split(" ")[0].toUpperCase()}{" "}
             <span className="hero-name-bg-last">
               {site.name.split(" ").slice(1).join(" ").toUpperCase()}
             </span>
-          </motion.div>
+          </div>
 
           <div className="hero-portrait">
             <div
