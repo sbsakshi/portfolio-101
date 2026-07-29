@@ -16,7 +16,8 @@ export default function ProjectRow({
   onLeave,
 }: ProjectRowProps) {
   const repo = project.links.find((l) => l.kind === "repo");
-  const href = repo?.href;
+  const demo = project.links.find((l) => l.kind === "demo");
+  const href = repo?.href ?? demo?.href;
 
   const Row = href ? "a" : "div";
 
@@ -53,7 +54,11 @@ export default function ProjectRow({
           <span className="work-row__status">WIP</span>
         )}
 
-        {href && <span className="visually-hidden">, opens the repository</span>}
+        {href && (
+          <span className="visually-hidden">
+            , opens the {repo ? "repository" : "live site"}
+          </span>
+        )}
       </Row>
 
       {/* Mobile card face. The desktop row has no thumbnail slot at all,

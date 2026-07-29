@@ -141,9 +141,9 @@
   top: 0;
   left: 0;
   z-index: 5;
-  width: 18rem;
+  width: 15rem;
   aspect-ratio: 4 / 3;
-  margin: -9rem 0 0 -12rem; /* offset from the cursor, not centred on it */
+  margin: -7.5rem 0 0 -10rem; /* offset from the cursor, not centred on it */
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--dur-base) var(--ease-out);

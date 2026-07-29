@@ -28,7 +28,7 @@ export const about: AboutContent = {
     // something.
     {
       key: "Weak at",
-      value: "Estimating. Ask me for a date, add 40%.",
+      value: "Math :(",
     },
   ],
   paragraphs: [

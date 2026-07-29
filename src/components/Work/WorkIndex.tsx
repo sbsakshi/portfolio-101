@@ -1,4 +1,5 @@
 import { forwardRef, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SectionHeader from "../SectionHeader";
@@ -105,24 +106,32 @@ const WorkIndex = forwardRef<HTMLElement>(function WorkIndex(_props, ref) {
       </div>
 
       {/* Only rendered for a real mouse. A project with no thumbnail simply
-          shows no preview — the row is still complete without it. */}
-      {pointerFine && (
-        <div
-          className={`work__preview ${
-            activeProject?.thumbnail ? "is-visible" : ""
-          }`}
-          ref={previewRef}
-          aria-hidden="true"
-        >
-          {activeProject?.thumbnail && (
-            <PixelImage
-              src={activeProject.thumbnail}
-              alt=""
-              caption={activeProject.index}
-            />
-          )}
-        </div>
-      )}
+          shows no preview — the row is still complete without it.
+
+          Portalled to <body>: PortalTransition applies transform/filter to
+          this section's root while it's the scroll-pinned `to` target, and
+          a transformed ancestor becomes the containing block for a
+          position:fixed child — which would decouple it from the actual
+          viewport-relative cursor position. */}
+      {pointerFine &&
+        createPortal(
+          <div
+            className={`work__preview ${
+              activeProject?.thumbnail ? "is-visible" : ""
+            }`}
+            ref={previewRef}
+            aria-hidden="true"
+          >
+            {activeProject?.thumbnail && (
+              <PixelImage
+                src={activeProject.thumbnail}
+                alt=""
+                caption={activeProject.index}
+              />
+            )}
+          </div>,
+          document.body,
+        )}
     </section>
   );
 });

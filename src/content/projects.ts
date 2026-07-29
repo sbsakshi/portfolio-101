@@ -23,6 +23,8 @@ export const projects: readonly Project[] = [
     role: "Solo · client work",
     stack: ["FastAPI", "PostgreSQL", "Procrastinate", "Next.js"],
     status: "live",
+    thumbnail: "/images/small-world-os.jpg",
+    thumbnailAlt: "Small World OS interface",
     links: [
       {
         kind: "repo",
@@ -54,9 +56,9 @@ export const projects: readonly Project[] = [
     featured: true,
   },
   {
-    slug: "sentinel",
+    slug: "cited",
     index: "03",
-    title: "Sentinel",
+    title: "Cited",
     tagline:
       "Audits whether a site is readable by crawlers that don't run JavaScript.",
     summary:
@@ -65,7 +67,15 @@ export const projects: readonly Project[] = [
     role: "Solo",
     stack: ["FastAPI", "PostgreSQL", "Playwright", "Next.js"],
     status: "wip",
-    links: [],
+    thumbnail: "/images/cited.png",
+    thumbnailAlt: "Cited interface",
+    links: [
+      {
+        kind: "demo",
+        label: "Live",
+        href: "https://cited-opal.vercel.app/",
+      },
+    ],
     featured: true,
   },
   {
@@ -80,6 +90,8 @@ export const projects: readonly Project[] = [
     role: "Solo",
     stack: ["React Native", "TypeScript", "Supabase", "PostGIS"],
     status: "wip",
+    thumbnail: "/images/regulars.png",
+    thumbnailAlt: "Regulars interface",
     links: [],
     featured: true,
   },
@@ -95,11 +107,18 @@ export const projects: readonly Project[] = [
     role: "Solo",
     stack: ["Next.js 14", "React", "TypeScript", "Tailwind", "PostgreSQL"],
     status: "live",
+    thumbnail: "/images/loyaltyops.jpg",
+    thumbnailAlt: "LoyaltyOps interface",
     links: [
       {
         kind: "repo",
         label: "Code",
         href: "https://github.com/sbsakshi/customer-loyalty-sass",
+      },
+      {
+        kind: "demo",
+        label: "Live",
+        href: "https://customer-loyalty-sass.vercel.app/login",
       },
     ],
     featured: true,
